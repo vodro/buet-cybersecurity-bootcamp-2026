@@ -25,6 +25,8 @@ On a group's first login, it must write its members' names (5 boxes, more can be
 
 On the **Admin** page, click **Download login cards (PDF)**: type the lab server's address (e.g. `http://192.168.1.50`), then download or print the A4 cards (10 per page) and hand them out. Extra groups can be added on the Admin page.
 
+**CTF solutions switch.** The Admin page has a **CTF solutions** card. It is off by default. When the contest is over, turn it on (it asks you to confirm): every group then sees a **See the solution** button on each challenge, with the solution and the flag. While it is on, answers are practice only (nothing is saved, no points, no attempt limit), so the scoreboard stays as it was. Turn it off to hide the solutions again. The setting is kept in the database, so it survives restarts.
+
 Students on the same lab network open `http://<server-ip>` on their PCs. That is the **home page**: one card per activity (the CTF at `/ctf`, Spot the Scam, ...). To add a card — a new page or an outside link such as slides — add one entry to [`client/src/activities.jsx`](client/src/activities.jsx) and rebuild (`docker compose up -d --build`).
 
 ## Keeping secrets out of the public repo
@@ -35,8 +37,19 @@ Students on the same lab network open `http://<server-ip>` on their PCs. That is
 | `.env` | **no** | Real passwords and the session secret |
 | `data/challenges.example.json` | yes | Two example challenges with fake flags |
 | `data/challenges.json` | **no** | The real challenges and flags |
+| `materials/materials.example.json` | yes | Example list for the Materials page |
+| `materials/*` (PDFs, `materials.json`) | **no** | The slides and handouts, and who may see them |
 
-`data/` is mounted read-only into the app container, so flags are never baked into the Docker image.
+`data/` and `materials/` are mounted read-only into the app container, so flags and PDFs are never baked into the Docker image.
+
+## Materials page
+
+The home page's **Materials** card opens `/materials`: slides and handouts as PDF files that open in a new tab (or download). Put the PDFs in `materials/` and list them in `materials/materials.json` (copy `materials/materials.example.json` to start). Each entry has `file`, `group`, `title`, and optional `time` and `description`, all in Bangla and English, plus `for`:
+
+- `"for": "everyone"` — anyone on the lab network, no login.
+- `"for": "admin"` — only when logged in with the admin account (e.g. facilitator kits with answer keys). This is the default if `for` is missing.
+
+Only files named in the list are served (at `/files/<file>`), and a file whose name contains `PRIVATE` is never served, even if listed. The list and the files are read on every request, so new or rebuilt PDFs show up without a restart.
 
 ## Challenges file
 
@@ -51,19 +64,21 @@ Each challenge in `data/challenges.json`:
   "title": { "en": "Shift 3", "bn": "শিফট ৩" },
   "description": { "en": "...", "bn": "..." },
   "hint": { "en": "...", "bn": "..." },
+  "solution": { "en": "...", "bn": "..." },
   "flag": "HEAT{...}"
 }
 ```
 
 - `max_attempts` is optional (leave it out for unlimited tries).
-- In descriptions, `` `text` `` is shown in a code box, new lines are kept, and `{{BASE_URL}}` becomes the server's own address.
+- `solution` is optional. Groups see it, together with the flag, only after the admin turns on the solutions switch.
+- In descriptions and solutions, `` `text` `` is shown in a code box, new lines are kept, and `{{BASE_URL}}` becomes the server's own address.
 - Answers are checked without caring about upper/lower case or spaces.
 - Challenges are reloaded on every start: edit the file, then run `docker compose restart app`.
 
-The same file has a `pages` section for the two challenge web pages (they open without logging in):
+The same file has a `pages` section for the web pages that open without logging in:
 
 - **`/dns`** — the DNS Phonebook: students type a real website name (e.g. `cse.buet.ac.bd`) and the server does a live DNS lookup, shown like `nslookup` output. If the lab has no internet, `pages.dns.records` is used as a backup list. A challenge with `"dns_flag": "cse.buet.ac.bd"` accepts `HEAT{<live IP of that site>}`, so a changed IP never breaks it.
-- **`/spot-the-scam`** — Session 3 practice, not a CTF challenge (no login, no points): one SMS at a time, students choose Real or Fake and immediately see the answer and why, then a score screen. Messages and answers are in `pages.scam.messages`.
+- **`/spot-the-scam`** — Session 3 activity, not a CTF challenge (no login, no points). It has rounds, listed in `pages.scam.sets` and shown as buttons at the top (`/spot-the-scam?set=<id>` opens one directly). A round of `"kind": "messages"` shows one SMS at a time (`from`, `time`, `text`, optional `note` with extra context); a round of `"kind": "links"` shows one web address at a time in a browser-style address bar, and after answering highlights its `owner` (the name that really owns it). Students choose Real or Fake and immediately see the answer and why, then a score screen with a button to the next round. Answers are only sent back one at a time, after a choice; results stay in the browser tab (sessionStorage), nothing is saved on the server. An older file with a plain `pages.scam.messages` list still works as a single round.
 - **`/takapay-gift`** — a fake prize page (made-up brand "TakaPay"). Typing a PIN only shows a "You've been scammed" lesson; nothing typed is ever sent or saved. "Report this page" asks for the address shown in the browser's address bar and then reveals `pages.takapay.flag`.
 
 ## Useful commands
@@ -80,7 +95,7 @@ docker compose down -v           # stop and DELETE all data (accounts, answers)
 Run PostgreSQL somewhere, then:
 
 ```bash
-cd server && npm install && DATABASE_URL=postgres://... SESSION_SECRET=dev ADMIN_USERNAME=admin ADMIN_PASSWORD=admin DATA_DIR=../data npm run dev
+cd server && npm install && DATABASE_URL=postgres://... SESSION_SECRET=dev ADMIN_USERNAME=admin ADMIN_PASSWORD=admin DATA_DIR=../data MATERIALS_DIR=../materials npm run dev
 cd client && npm install && npm run dev      # http://localhost:5173, API calls go to port 3000
 ```
 
@@ -90,7 +105,12 @@ cd client && npm install && npm run dev      # http://localhost:5173, API calls 
 | --- | --- | --- |
 | POST | `/api/auth/login`, `/api/auth/logout` | anyone |
 | GET | `/api/auth/me`, `/api/config` | anyone |
-| GET | `/api/challenges` | logged in (flags are never sent) |
+| GET | `/api/challenges` | logged in (flags and solutions are sent only while the solutions switch is on) |
 | POST | `/api/challenges/:id/submit` | logged in |
 | GET | `/api/scoreboard` | logged in |
 | GET / POST / DELETE | `/api/admin/users` | admin |
+| GET / PUT | `/api/admin/settings` (`{ "solutions_open": true/false }`) | admin |
+| GET | `/api/materials` (the PDFs this visitor may see) | anyone; admin also gets `"for": "admin"` files |
+| GET | `/files/:name` (one listed PDF) | same as above |
+| GET | `/api/pages/scam` (rounds without answers) | anyone |
+| POST | `/api/pages/scam/check` (`{ "id", "answer": "real"/"fake" }`) | anyone |

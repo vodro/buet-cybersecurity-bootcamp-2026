@@ -4,6 +4,7 @@ const db = require("../db");
 const { requireLogin, requireAdmin } = require("../auth");
 const { scores } = require("./scoreboard");
 const { baseUrl } = require("../baseUrl");
+const { solutionsOpen, setSetting } = require("../settings");
 
 const router = express.Router();
 router.use(requireLogin, requireAdmin);
@@ -67,6 +68,30 @@ router.post("/users", async (req, res, next) => {
       return res.status(409).json({ error: { en: "That username is already taken.", bn: "এই ইউজারনেমটি আগে থেকেই আছে।" } });
     }
     res.status(201).json({ id: rows[0].id });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Switches for the whole site. solutions_open: groups can read every challenge's solution
+// (and further answers are practice only, with no points).
+router.get("/settings", async (req, res, next) => {
+  try {
+    res.json({ solutions_open: await solutionsOpen() });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.put("/settings", async (req, res, next) => {
+  try {
+    const open = req.body?.solutions_open;
+    if (typeof open !== "boolean") {
+      return res.status(400).json({ error: { en: "solutions_open must be true or false.", bn: "solutions_open হবে true অথবা false।" } });
+    }
+    await setSetting("solutions_open", open ? "true" : "false");
+    console.log(`Solutions ${open ? "OPENED" : "closed"} by ${req.session.user.username}.`);
+    res.json({ solutions_open: open });
   } catch (err) {
     next(err);
   }

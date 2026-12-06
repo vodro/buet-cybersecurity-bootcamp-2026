@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  Alert, Box, Button, Card, CardContent, Grid2 as Grid, IconButton, Stack, Table, TableBody, TableCell,
-  TableContainer, TableHead, TableRow, TextField, Tooltip,
+  Alert, Box, Button, Card, CardContent, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel,
+  Grid2 as Grid, IconButton, Stack, Switch, Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
+  TextField, Tooltip,
 } from "@mui/material";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import GroupAddIcon from "@mui/icons-material/GroupAdd";
+import LockIcon from "@mui/icons-material/Lock";
+import LockOpenIcon from "@mui/icons-material/LockOpen";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import { Link as RouterLink } from "react-router-dom";
 import { api } from "../api";
@@ -48,6 +51,87 @@ function CreateGroup({ onCreated }) {
   );
 }
 
+// Opens the CTF solutions to every group. Off until the admin turns it on after the contest.
+function SolutionsSwitch() {
+  const [open, setOpen] = useState(null); // null while loading
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    api("/admin/settings").then((d) => setOpen(d.solutions_open)).catch((err) => setError(err.bi));
+  }, []);
+
+  const save = async (value) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const d = await api("/admin/settings", { method: "PUT", body: { solutions_open: value } });
+      setOpen(d.solutions_open);
+    } catch (err) {
+      setError(err.bi);
+    } finally {
+      setBusy(false);
+      setConfirm(false);
+    }
+  };
+
+  return (
+    <Card sx={{ borderColor: open ? "warning.main" : undefined, borderWidth: open ? 2 : undefined, bgcolor: open ? "#FFF4D6" : undefined }}>
+      <CardContent>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }} justifyContent="space-between">
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            {open ? <LockOpenIcon color="warning" fontSize="large" /> : <LockIcon color="action" fontSize="large" />}
+            <Box>
+              <Bi variant="h6" bn="সিটিএফের সমাধান" en="CTF solutions" />
+              <Bi
+                variant="body2"
+                bn={open
+                  ? "খোলা: সব গ্রুপ প্রতিটি চ্যালেঞ্জের সমাধান আর ফ্ল্যাগ দেখতে পাচ্ছে। এখন উত্তর দিলে পয়েন্ট যোগ হয় না।"
+                  : "বন্ধ: শিক্ষার্থীরা সমাধান দেখতে পায় না। প্রতিযোগিতা শেষ হলে খোলো।"}
+                en={open
+                  ? "Open: every group can see each challenge's solution and flag. New answers give no points."
+                  : "Closed: students cannot see the solutions. Open them when the contest is over."}
+              />
+            </Box>
+          </Stack>
+          <FormControlLabel
+            sx={{ flexShrink: 0 }}
+            label={open ? bt("খোলা", "Open") : bt("বন্ধ", "Closed")}
+            control={
+              <Switch
+                color="warning"
+                checked={!!open}
+                disabled={open === null || busy}
+                onChange={(e) => (e.target.checked ? setConfirm(true) : save(false))}
+                inputProps={{ "aria-label": "Show CTF solutions to students" }}
+              />
+            }
+          />
+        </Stack>
+        {error && <Alert severity="error" sx={{ mt: 2 }}><Bi variant="body2" bn={error.bn} en={error.en} /></Alert>}
+      </CardContent>
+
+      <Dialog open={confirm} onClose={() => setConfirm(false)} maxWidth="xs" fullWidth>
+        <DialogTitle>{bt("সমাধান খুলে দেবে?", "Open the solutions?")}</DialogTitle>
+        <DialogContent>
+          <Bi
+            variant="body2"
+            bn="সব গ্রুপ প্রতিটি চ্যালেঞ্জের সমাধান আর ফ্ল্যাগ দেখবে। এরপর উত্তর দিলে পয়েন্ট যোগ হবে না, তাই স্কোরবোর্ড আর বদলাবে না। প্রতিযোগিতা শেষ হলেই খোলো।"
+            en="Every group will see each challenge's solution and flag. Answers after this give no points, so the scoreboard stops changing. Open them only when the contest is over."
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirm(false)}>{bt("না", "Cancel")}</Button>
+          <Button variant="contained" color="warning" disabled={busy} onClick={() => save(true)}>
+            {bt("হ্যাঁ, খুলে দাও", "Yes, open them")}
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Card>
+  );
+}
+
 export default function Admin() {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState(null);
@@ -76,6 +160,7 @@ export default function Admin() {
         </Button>
       </Stack>
       {error && <Alert severity="error"><Bi variant="body2" bn={error.bn} en={error.en} /></Alert>}
+      <SolutionsSwitch />
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, md: 4 }}>
           <CreateGroup onCreated={load} />

@@ -43,7 +43,12 @@ app.use("/api/pages", require("./routes/pages"));
 app.use("/api/challenges", require("./routes/challenges"));
 app.use("/api/scoreboard", require("./routes/scoreboard").router);
 app.use("/api/admin", require("./routes/admin"));
+const materials = require("./routes/materials");
+app.use("/api/materials", materials.router);
 app.use("/api", (req, res) => res.status(404).json({ error: { en: "Not found.", bn: "পাওয়া যায়নি।" } }));
+
+// PDFs for the Materials page (only the files listed in materials/materials.json)
+app.use("/files", materials.fileRouter);
 
 // Built React app
 const PUBLIC_DIR = path.join(__dirname, "..", "public");

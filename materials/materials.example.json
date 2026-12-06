@@ -1,0 +1,47 @@
+{
+  "_readme": "Example only. Copy to materials/materials.json, put the PDF files next to it, and list them here. Only listed files are served, at /files/<file>. for: everyone (no login) or admin (facilitators only; the default). A file whose name contains PRIVATE is never served. materials/ is mounted read-only into the app and is never committed, so changes show up without a restart.",
+  "groups": [
+    {
+      "id": "slides",
+      "title": {
+        "bn": "সেশনের স্লাইড",
+        "en": "Session slides"
+      }
+    },
+    {
+      "id": "kits",
+      "title": {
+        "bn": "সহায়কদের কিট",
+        "en": "Facilitator kits"
+      }
+    }
+  ],
+  "items": [
+    {
+      "file": "session-1.pdf",
+      "group": "slides",
+      "for": "everyone",
+      "time": {
+        "bn": "সকাল ৯:৪৫",
+        "en": "9:45 AM"
+      },
+      "title": {
+        "bn": "সেশন ১",
+        "en": "Session 1"
+      },
+      "description": {
+        "bn": "সংক্ষিপ্ত বর্ণনা",
+        "en": "A short description"
+      }
+    },
+    {
+      "file": "kit-1.pdf",
+      "group": "kits",
+      "for": "admin",
+      "title": {
+        "bn": "কিট ১ (উত্তরসহ)",
+        "en": "Kit 1 (with answers)"
+      }
+    }
+  ]
+}

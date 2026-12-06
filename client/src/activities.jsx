@@ -7,6 +7,7 @@
 //   badge  - optional small label in the corner
 import FlagIcon from "@mui/icons-material/Flag";
 import GppBadIcon from "@mui/icons-material/GppBad";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
 
 export const HOME_TITLE = {
   bn: "HEAT সাইবার নিরাপত্তা বুটক্যাম্প",
@@ -38,8 +39,20 @@ export const ACTIVITIES = [
     color: "#C0392B",
     title: { bn: "প্রতারণা ধরো", en: "Spot the Scam" },
     description: {
-      bn: "এসএমএস পড়ে বলো কোনটি আসল আর কোনটি ভুয়া।",
-      en: "Read SMS messages and decide which are real and which are scams.",
+      bn: "এসএমএস আর লিংক দেখে বলো কোনটি আসল আর কোনটি ভুয়া।",
+      en: "Look at SMS messages and links and decide which are real and which are scams.",
+    },
+    badge: { bn: "লগইন লাগবে না", en: "No login" },
+  },
+  {
+    key: "materials",
+    path: "/materials",
+    icon: MenuBookIcon,
+    color: "#2A9D8F",
+    title: { bn: "উপকরণ", en: "Materials" },
+    description: {
+      bn: "আজকের সব স্লাইড আর হ্যান্ডআউট, পিডিএফ আকারে।",
+      en: "Today's slides and handouts as PDF files.",
     },
     badge: { bn: "লগইন লাগবে না", en: "No login" },
   },

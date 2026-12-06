@@ -5,6 +5,8 @@ import {
 } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ReplayIcon from "@mui/icons-material/Replay";
+import LightbulbIcon from "@mui/icons-material/Lightbulb";
+import LockOpenIcon from "@mui/icons-material/LockOpen";
 import { api } from "../api";
 import { Bi, bt } from "../components/Bi";
 import RichText from "../components/RichText";
@@ -33,7 +35,36 @@ function ChallengeCard({ c, onOpen }) {
   );
 }
 
-function ChallengeDialog({ c, onClose, onSolved }) {
+// Shown only after the admin opens the solutions (the server sends c.solution only then).
+function SolutionBox({ solution }) {
+  const [show, setShow] = useState(false);
+  if (!show) {
+    return (
+      <Button variant="outlined" color="warning" startIcon={<LightbulbIcon />} onClick={() => setShow(true)} sx={{ alignSelf: "flex-start" }}>
+        {bt("সমাধান দেখো", "See the solution")}
+      </Button>
+    );
+  }
+  return (
+    <Box sx={{ border: "2px solid", borderColor: "warning.main", bgcolor: "#FFF8E6", borderRadius: 2, p: 2 }}>
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+        <LightbulbIcon color="warning" />
+        <Bi variant="subtitle1" bn="সমাধান" en="Solution" />
+      </Stack>
+      {solution.bn && <RichText text={solution.bn} />}
+      {solution.en && <Box sx={{ mt: 1 }}><RichText text={solution.en} variant="body2" color="text.secondary" /></Box>}
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1.5 }} useFlexGap flexWrap="wrap">
+        <Typography sx={{ fontWeight: 700 }}>ফ্ল্যাগ / Flag:</Typography>
+        <Box component="code" sx={{ fontFamily: '"Roboto Mono", "Courier New", monospace', fontWeight: 800, fontSize: 18,
+          bgcolor: "white", border: "1px solid", borderColor: "warning.main", borderRadius: 1, px: 1, py: 0.25, wordBreak: "break-all" }}>
+          {solution.flag}
+        </Box>
+      </Stack>
+    </Box>
+  );
+}
+
+function ChallengeDialog({ c, onClose, onSolved, solutionsOpen }) {
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState(null); // server/network problems: { bn, en }
   const [busy, setBusy] = useState(false);
@@ -45,8 +76,9 @@ function ChallengeDialog({ c, onClose, onSolved }) {
   const [practiceWon, setPracticeWon] = useState(false);
 
   const solved = c.solved || solvedNow;
-  const locked = !solved && attemptsLeft === 0;
-  const showForm = !solved || (practice && !practiceWon);
+  // Once the solutions are open every answer is practice, so attempts no longer run out.
+  const locked = !solutionsOpen && !solved && attemptsLeft === 0;
+  const showForm = (!solved && !practiceWon) || (practice && !practiceWon);
 
   const tryAgain = () => {
     setPractice(true);
@@ -109,7 +141,7 @@ function ChallengeDialog({ c, onClose, onSolved }) {
             <RichText text={c.description.en} color="text.secondary" />
           </Box>
 
-          {c.max_attempts != null && !solved && (
+          {c.max_attempts != null && !solved && !solutionsOpen && (
             <Alert severity="info" variant="outlined">
               <Bi variant="body2" bn={`বাকি চেষ্টা: ${attemptsLeft}`} en={`Attempts left: ${attemptsLeft}`} />
             </Alert>
@@ -131,10 +163,15 @@ function ChallengeDialog({ c, onClose, onSolved }) {
             </Stack>
           ) : (
             <>
-              {practice && (
+              {(practice || (solutionsOpen && !solved)) && (
                 <Alert severity="info" icon={<ReplayIcon />}>
-                  <Bi variant="body2" bn="অনুশীলন: তোমরা এটি আগেই সমাধান করেছ, তাই এবার কোনো নতুন পয়েন্ট নেই।"
-                    en="Practice: you already solved this one, so there are no new points this time." />
+                  {solved ? (
+                    <Bi variant="body2" bn="অনুশীলন: তোমরা এটি আগেই সমাধান করেছ, তাই এবার কোনো নতুন পয়েন্ট নেই।"
+                      en="Practice: you already solved this one, so there are no new points this time." />
+                  ) : (
+                    <Bi variant="body2" bn="অনুশীলন: সমাধান এখন খোলা, তাই উত্তর দিলে পয়েন্ট যোগ হবে না।"
+                      en="Practice: the solutions are open now, so answers give no points." />
+                  )}
                 </Alert>
               )}
               {showFail && <FailBadge attempt={fails} noAttemptsLeft={locked} />}
@@ -160,6 +197,8 @@ function ChallengeDialog({ c, onClose, onSolved }) {
               </Stack>
             </>
           )}
+
+          {c.solution && <SolutionBox solution={c.solution} />}
         </Stack>
       </DialogContent>
       <DialogActions>
@@ -171,11 +210,17 @@ function ChallengeDialog({ c, onClose, onSolved }) {
 
 export default function Challenges() {
   const [challenges, setChallenges] = useState(null);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [error, setError] = useState(null);
   const [open, setOpen] = useState(null);
 
   const load = useCallback(() => {
-    api("/challenges").then((d) => setChallenges(d.challenges)).catch((err) => setError(err.bi));
+    api("/challenges")
+      .then((d) => {
+        setChallenges(d.challenges);
+        setSolutionsOpen(!!d.solutions_open);
+      })
+      .catch((err) => setError(err.bi));
   }, []);
   useEffect(load, [load]);
 
@@ -194,6 +239,16 @@ export default function Challenges() {
           <Chip color="secondary" label={`পয়েন্ট / Points: ${points}`} />
         </Stack>
       </Stack>
+
+      {solutionsOpen && (
+        <Alert severity="warning" icon={<LockOpenIcon />}>
+          <Bi
+            variant="body2"
+            bn="প্রতিযোগিতা শেষ! এখন প্রতিটি চ্যালেঞ্জে “সমাধান দেখো” বোতাম আছে। এখন উত্তর দিলে পয়েন্ট যোগ হবে না।"
+            en="The contest is over! Every challenge now has a “See the solution” button. Answers now give no points."
+          />
+        </Alert>
+      )}
 
       <Alert severity="info" variant="outlined">
         <Bi
@@ -215,6 +270,7 @@ export default function Challenges() {
         <ChallengeDialog
           key={open.id}
           c={open}
+          solutionsOpen={solutionsOpen}
           onClose={() => {
             setOpen(null);
             load();

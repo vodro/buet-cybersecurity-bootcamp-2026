@@ -4,6 +4,7 @@ const db = require("../db");
 const { requireLogin } = require("../auth");
 const { baseUrl } = require("../baseUrl");
 const { lookup } = require("../dnsLookup");
+const { solutionsOpen } = require("../settings");
 
 const router = express.Router();
 router.use(requireLogin);
@@ -40,9 +41,11 @@ const withBaseUrl = (text, req) => (text || "").replaceAll("{{BASE_URL}}", baseU
 
 router.get("/", async (req, res, next) => {
   try {
+    const open = await solutionsOpen();
     const { rows } = await db.query(
       `SELECT c.id, c.sort_order, c.points, c.max_attempts,
               c.title_en, c.title_bn, c.description_en, c.description_bn,
+              c.flag, c.solution_en, c.solution_bn,
               COALESCE(BOOL_OR(s.correct), FALSE) AS solved,
               COUNT(s.id) FILTER (WHERE NOT s.correct)::int AS wrong_attempts,
               (SELECT COUNT(DISTINCT s2.user_id)::int FROM submissions s2
@@ -56,6 +59,7 @@ router.get("/", async (req, res, next) => {
       [req.session.user.id]
     );
     res.json({
+      solutions_open: open,
       challenges: rows.map((c) => ({
         id: c.id,
         number: c.sort_order,
@@ -66,6 +70,14 @@ router.get("/", async (req, res, next) => {
         solves: c.solves,
         max_attempts: c.max_attempts,
         attempts_left: c.max_attempts == null ? null : Math.max(0, c.max_attempts - c.wrong_attempts),
+        // Flags and solutions leave the server only after the admin opens the solutions.
+        ...(open && {
+          solution: {
+            en: c.solution_en ? withBaseUrl(c.solution_en, req) : null,
+            bn: c.solution_bn ? withBaseUrl(c.solution_bn, req) : null,
+            flag: c.flag,
+          },
+        }),
       })),
     });
   } catch (err) {
@@ -102,16 +114,19 @@ router.post("/:id/submit", submitLimiter, async (req, res, next) => {
       [userId, challengeId]
     );
     const { solved, wrong } = prev.rows[0];
-    // Already solved: practice try. The answer is checked, but nothing is saved and no points are given.
-    if (solved) {
+    // Practice try: the challenge is already solved, or the solutions are open (the contest is over).
+    // The answer is checked, but nothing is saved, no points are given and attempts are not counted.
+    const open = solved ? false : await solutionsOpen();
+    if (solved || open) {
       const practiceCorrect = await isCorrect(challenge, answer);
-      return res.json({
-        correct: practiceCorrect,
-        practice: true,
-        message: practiceCorrect
+      const message = open
+        ? practiceCorrect
+          ? { en: "Correct! (Solutions are open: practice only, no points.)", bn: "সঠিক! (সমাধান খোলা: শুধু অনুশীলন, পয়েন্ট নেই।)" }
+          : { en: "Not correct. Try again! (Practice)", bn: "সঠিক হয়নি। আবার চেষ্টা করো! (অনুশীলন)" }
+        : practiceCorrect
           ? { en: "Correct! (Practice: no new points.)", bn: "সঠিক! (অনুশীলন: নতুন পয়েন্ট নেই।)" }
-          : { en: "Not correct. Try again! (Practice)", bn: "সঠিক হয়নি। আবার চেষ্টা করো! (অনুশীলন)" },
-      });
+          : { en: "Not correct. Try again! (Practice)", bn: "সঠিক হয়নি। আবার চেষ্টা করো! (অনুশীলন)" };
+      return res.json({ correct: practiceCorrect, practice: true, message });
     }
     if (challenge.max_attempts != null && wrong >= challenge.max_attempts) {
       return res.status(403).json({ error: { en: "No attempts left for this challenge.", bn: "এই চ্যালেঞ্জে আর কোনো চেষ্টা বাকি নেই।" } });

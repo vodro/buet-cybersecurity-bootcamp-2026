@@ -6,6 +6,10 @@
 # real flags — keep only the example in the public repo
 data/challenges.json
 
+# slides and handouts for the Materials page — keep only the example list in the public repo
+materials/*
+!materials/materials.example.json
+
 # dependencies and builds
 node_modules/
 dist/

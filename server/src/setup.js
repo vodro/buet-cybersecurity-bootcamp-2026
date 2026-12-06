@@ -80,19 +80,22 @@ async function loadChallenges() {
     await db.query(
       `INSERT INTO challenges
          (slug, sort_order, points, max_attempts, title_en, title_bn,
-          description_en, description_bn, hint_en, hint_bn, flag, visible, dns_flag)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+          description_en, description_bn, hint_en, hint_bn, flag, visible, dns_flag,
+          solution_en, solution_bn)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
        ON CONFLICT (slug) DO UPDATE SET
          sort_order = EXCLUDED.sort_order, points = EXCLUDED.points,
          max_attempts = EXCLUDED.max_attempts,
          title_en = EXCLUDED.title_en, title_bn = EXCLUDED.title_bn,
          description_en = EXCLUDED.description_en, description_bn = EXCLUDED.description_bn,
          hint_en = EXCLUDED.hint_en, hint_bn = EXCLUDED.hint_bn,
-         flag = EXCLUDED.flag, visible = EXCLUDED.visible, dns_flag = EXCLUDED.dns_flag`,
+         flag = EXCLUDED.flag, visible = EXCLUDED.visible, dns_flag = EXCLUDED.dns_flag,
+         solution_en = EXCLUDED.solution_en, solution_bn = EXCLUDED.solution_bn`,
       [
         c.slug, c.order ?? 0, c.points ?? 10, c.max_attempts ?? null,
         c.title.en, c.title.bn, c.description.en, c.description.bn,
         c.hint?.en ?? null, c.hint?.bn ?? null, c.flag, c.visible ?? true, c.dns_flag ?? null,
+        c.solution?.en ?? null, c.solution?.bn ?? null,
       ]
     );
   }

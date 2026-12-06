@@ -4,6 +4,7 @@ import Members from "./pages/Members";
 import DnsPhonebook from "./pages/DnsPhonebook";
 import TakaPay from "./pages/TakaPay";
 import SpotTheScam from "./pages/SpotTheScam";
+import Materials from "./pages/Materials";
 import { useAuth } from "./AuthContext";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
@@ -34,6 +35,7 @@ export default function App() {
       <Route path="/dns" element={<DnsPhonebook />} />
       <Route path="/takapay-gift" element={<TakaPay />} />
       <Route path="/spot-the-scam" element={<SpotTheScam />} />
+      <Route path="/materials" element={<Materials />} />
       {/* Home page: one card per activity (see src/activities.jsx) */}
       <Route path="/" element={<Home />} />
       {/* The CTF, behind login */}

@@ -1,4 +1,4 @@
-// APIs behind the challenge web pages: the DNS phonebook (challenge 3)
+// APIs behind the web pages: the DNS phonebook (challenge 3), Spot the Scam (Session 3)
 // and the fake TakaPay prize page (challenge 8). Their answers live in
 // data/challenges.json under "pages", never in the public code.
 const express = require("express");
@@ -33,22 +33,39 @@ router.get("/dns", async (req, res, next) => {
   }
 });
 
-// Spot the Scam practice series (no login, no points).
-// Messages are sent WITHOUT their answers; each one is checked on its own.
+// Spot the Scam (no login, no points): rounds ("sets") of SMS messages or web links.
+// Items are sent WITHOUT their answers; each one is checked on its own.
+// Older data files have one plain list, pages.scam.messages: it becomes a single round.
+function scamSets() {
+  const scam = getPages().scam || {};
+  if (Array.isArray(scam.sets)) return scam.sets;
+  return Array.isArray(scam.messages) ? [{ id: "messages", kind: "messages", items: scam.messages }] : [];
+}
+
+const publicItem = (kind, it) =>
+  kind === "links"
+    ? { id: it.id, url: it.url }
+    : { id: it.id, from: it.from, time: it.time, text: it.text, note: it.note };
+
 router.get("/scam", (req, res) => {
-  const messages = (getPages().scam?.messages || []).map(({ id, from, time, text }) => ({ id, from, time, text }));
-  res.json({ messages });
+  const sets = scamSets().map((s) => {
+    const kind = s.kind === "links" ? "links" : "messages";
+    return { id: s.id, kind, title: s.title, subtitle: s.subtitle, items: (s.items || []).map((it) => publicItem(kind, it)) };
+  });
+  res.json({ sets });
 });
 
 router.post("/scam/check", (req, res) => {
-  const m = (getPages().scam?.messages || []).find((x) => x.id === req.body?.id);
-  if (!m) return res.status(404).json({ error: { en: "Message not found.", bn: "বার্তাটি পাওয়া যায়নি।" } });
+  const item = scamSets()
+    .flatMap((s) => s.items || [])
+    .find((x) => x.id === req.body?.id);
+  if (!item) return res.status(404).json({ error: { en: "Problem not found.", bn: "সমস্যাটি পাওয়া যায়নি।" } });
   const choice = req.body?.answer;
   if (choice !== "real" && choice !== "fake") {
     return res.status(400).json({ error: { en: "Choose Real or Fake.", bn: "আসল বা ভুয়া বেছে নাও।" } });
   }
-  // Practice: always show the right answer and why, so students learn from every message.
-  res.json({ correct: choice === m.answer, answer: m.answer, clue: m.clue });
+  // Practice: always show the right answer and why, so students learn from every problem.
+  res.json({ correct: choice === item.answer, answer: item.answer, clue: item.clue, owner: item.owner ?? null });
 });
 
 // TakaPay "Report this page": the student must say which address is really in the address bar.

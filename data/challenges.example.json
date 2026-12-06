@@ -1,5 +1,5 @@
 {
-  "_readme": "Example only. Copy to data/challenges.json and write the real challenges there. data/challenges.json is gitignored so real flags never reach the public repo. {{BASE_URL}} is replaced with the server's own address. Text in `backticks` is shown in a monospace box. A challenge with \"dns_flag\": \"<website>\" also accepts HEAT{<that website's live IP>}. pages.dns.records is a backup list for when there is no internet. pages.scam.messages is the Spot the Scam practice series (answer: real or fake).",
+  "_readme": "Example only. Copy to data/challenges.json and write the real challenges there. data/challenges.json is gitignored so real flags never reach the public repo. {{BASE_URL}} is replaced with the server's own address. Text in `backticks` is shown in a monospace box. A challenge with \"dns_flag\": \"<website>\" also accepts HEAT{<that website's live IP>}. \"solution\" is shown to groups (with the flag) only after the admin opens the solutions. pages.dns.records is a backup list for when there is no internet. pages.scam.sets are the Spot the Scam rounds: kind \"messages\" (SMS, answer real or fake, optional note) or kind \"links\" (a web address, answer real or fake, and owner = the name that really owns it).",
   "challenges": [
     {
       "slug": "example-maths",
@@ -17,7 +17,11 @@
         "en": "Count on your fingers!",
         "bn": "আঙুলে গুনে দেখো!"
       },
-      "flag": "HEAT{7}"
+      "flag": "HEAT{7}",
+      "solution": {
+        "en": "3 + 4 = 7. Write it inside HEAT{ }.",
+        "bn": "৩ + ৪ = ৭। এটা HEAT{ }-এর ভেতরে লেখো।"
+      }
     },
     {
       "slug": "example-one-attempt",
@@ -32,7 +36,11 @@
         "en": "Which is a colour?\nA) `cat`\nB) `blue`\nAnswer like this: HEAT{letter}. Only 1 attempt!",
         "bn": "কোনটি একটি রং?\nA) `cat`\nB) `blue`\nউত্তর এভাবে লেখো: HEAT{অক্ষর}। মাত্র ১ বার চেষ্টা করা যাবে!"
       },
-      "flag": "HEAT{B}"
+      "flag": "HEAT{B}",
+      "solution": {
+        "en": "`blue` is a colour; `cat` is an animal.",
+        "bn": "`blue` একটি রং; `cat` একটি প্রাণী।"
+      }
     }
   ],
   "pages": {
@@ -45,35 +53,87 @@
       "flag": "HEAT{EXAMPLE_FLAG}"
     },
     "scam": {
-      "_note": "Spot the Scam practice (no login, no points): /spot-the-scam",
-      "messages": [
+      "_note": "Spot the Scam (no login, no points): /spot-the-scam. Rounds are shown in this order.",
+      "sets": [
         {
-          "id": "e1",
-          "from": "+8801700000000",
-          "time": "10:00",
-          "text": {
-            "bn": "আপনার কোডটি এই নম্বরে পাঠান।",
-            "en": "Send your code to this number."
+          "id": "round1",
+          "kind": "messages",
+          "title": {
+            "bn": "রাউন্ড ১: মেসেজ",
+            "en": "Round 1: Messages"
           },
-          "answer": "fake",
-          "clue": {
-            "bn": "কোড চাইছে।",
-            "en": "It asks for your code."
-          }
+          "subtitle": {
+            "bn": "আসল না ভুয়া?",
+            "en": "Real or fake?"
+          },
+          "items": [
+            {
+              "id": "e1",
+              "from": "+8801700000000",
+              "time": "10:00",
+              "text": {
+                "bn": "আপনার কোডটি এই নম্বরে পাঠান।",
+                "en": "Send your code to this number."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "কোড চাইছে।",
+                "en": "It asks for your code."
+              }
+            },
+            {
+              "id": "e2",
+              "from": "School",
+              "time": "09:00",
+              "text": {
+                "bn": "আগামীকাল স্কুল বন্ধ।",
+                "en": "School is closed tomorrow."
+              },
+              "answer": "real",
+              "clue": {
+                "bn": "কিছু চাইছে না।",
+                "en": "It asks for nothing."
+              },
+              "note": {
+                "bn": "তুমি এই স্কুলেই পড়ো",
+                "en": "You study at this school"
+              }
+            }
+          ]
         },
         {
-          "id": "e2",
-          "from": "School",
-          "time": "09:00",
-          "text": {
-            "bn": "আগামীকাল স্কুল বন্ধ।",
-            "en": "School is closed tomorrow."
+          "id": "round2",
+          "kind": "links",
+          "title": {
+            "bn": "রাউন্ড ২: লিংক",
+            "en": "Round 2: Links"
           },
-          "answer": "real",
-          "clue": {
-            "bn": "কিছু চাইছে না।",
-            "en": "It asks for nothing."
-          }
+          "subtitle": {
+            "bn": "লিংকের আসল মালিক কে?",
+            "en": "Who really owns the link?"
+          },
+          "items": [
+            {
+              "id": "e3",
+              "url": "https://www.example.com/help",
+              "answer": "real",
+              "owner": "example.com",
+              "clue": {
+                "bn": "www. শুধু সামনের অংশ।",
+                "en": "www. is only the front part."
+              }
+            },
+            {
+              "id": "e4",
+              "url": "http://example.com.free-gift.example/login",
+              "answer": "fake",
+              "owner": "free-gift.example",
+              "clue": {
+                "bn": "ডান দিক থেকে পড়ো: মালিক free-gift.example।",
+                "en": "Read from the right: the owner is free-gift.example."
+              }
+            }
+          ]
         }
       ]
     }

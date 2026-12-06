@@ -60,3 +60,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS submissions_one_solve
 
 CREATE INDEX IF NOT EXISTS submissions_user_challenge
   ON submissions (user_id, challenge_id);
+
+-- Step-by-step solution, shown to groups only after the admin opens the solutions.
+ALTER TABLE challenges ADD COLUMN IF NOT EXISTS solution_en TEXT;
+ALTER TABLE challenges ADD COLUMN IF NOT EXISTS solution_bn TEXT;
