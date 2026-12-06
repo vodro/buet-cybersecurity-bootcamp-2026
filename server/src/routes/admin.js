@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 const db = require("../db");
 const { requireLogin, requireAdmin } = require("../auth");
 const { scores } = require("./scoreboard");
+const { baseUrl } = require("../baseUrl");
 
 const router = express.Router();
 router.use(requireLogin, requireAdmin);
@@ -35,7 +36,7 @@ router.get("/cards", async (req, res, next) => {
       "SELECT username, display_name, card_password FROM users WHERE NOT is_admin ORDER BY display_name"
     );
     rows.sort((a, b) => a.display_name.localeCompare(b.display_name, "en", { numeric: true }));
-    res.json({ url: `${req.protocol}://${req.get("host")}`, cards: rows });
+    res.json({ url: baseUrl(req), cards: rows });
   } catch (err) {
     next(err);
   }

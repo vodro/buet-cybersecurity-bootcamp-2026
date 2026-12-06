@@ -58,7 +58,12 @@ export default function LoginCards() {
   const pagesRef = useRef(null);
 
   useEffect(() => {
-    api("/admin/cards").then((d) => setCards(d.cards)).catch((err) => setError(err.bi));
+    api("/admin/cards")
+      .then((d) => {
+        setCards(d.cards);
+        if (d.url) setUrl(d.url); // PUBLIC_URL from .env
+      })
+      .catch((err) => setError(err.bi));
   }, []);
 
   const downloadPdf = async () => {

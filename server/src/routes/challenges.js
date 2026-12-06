@@ -2,6 +2,7 @@ const express = require("express");
 const rateLimit = require("express-rate-limit");
 const db = require("../db");
 const { requireLogin } = require("../auth");
+const { baseUrl } = require("../baseUrl");
 
 const router = express.Router();
 router.use(requireLogin);
@@ -19,8 +20,8 @@ router.use((req, res, next) => {
 // Answers are compared without caring about upper/lower case or extra spaces.
 const normalize = (s) => String(s || "").trim().replace(/\s+/g, "").toUpperCase();
 
-// {{BASE_URL}} in a description becomes this server's own address, e.g. http://192.168.1.50:8080
-const withBaseUrl = (text, req) => (text || "").replaceAll("{{BASE_URL}}", `${req.protocol}://${req.get("host")}`);
+// {{BASE_URL}} in a description becomes the server's address (PUBLIC_URL in .env), e.g. http://192.168.1.50:8080
+const withBaseUrl = (text, req) => (text || "").replaceAll("{{BASE_URL}}", baseUrl(req));
 
 router.get("/", async (req, res, next) => {
   try {
