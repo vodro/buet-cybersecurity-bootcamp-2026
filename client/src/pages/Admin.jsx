@@ -71,7 +71,7 @@ export default function Admin() {
     <Stack spacing={3}>
       <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ sm: "flex-end" }} spacing={2}>
         <Bi variant="h4" bn="অ্যাডমিন" en="Admin" />
-        <Button component={RouterLink} to="/admin/cards" variant="contained" startIcon={<PictureAsPdfIcon />}>
+        <Button component={RouterLink} to="/ctf/admin/cards" variant="contained" startIcon={<PictureAsPdfIcon />}>
           {bt("লগইন কার্ড ডাউনলোড (PDF)", "Download login cards (PDF)")}
         </Button>
       </Stack>

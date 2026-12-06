@@ -154,7 +154,7 @@ export default function DnsPhonebook() {
                 </Box>
               )}
 
-              <Link component={RouterLink} to="/" underline="hover" sx={{ alignSelf: "flex-start" }}>
+              <Link component={RouterLink} to="/ctf" underline="hover" sx={{ alignSelf: "flex-start" }}>
                 ← চ্যালেঞ্জে ফিরে যাও / Back to challenges
               </Link>
             </Stack>

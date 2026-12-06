@@ -98,7 +98,7 @@ export default function LoginCards() {
         <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ md: "flex-end" }}>
           <Bi variant="h4" bn="লগইন কার্ড" en="Login cards" />
           <Stack direction="row" spacing={1}>
-            <Button component={RouterLink} to="/admin" startIcon={<ArrowBackIcon />}>{bt("ফিরে যাও", "Back")}</Button>
+            <Button component={RouterLink} to="/ctf/admin" startIcon={<ArrowBackIcon />}>{bt("ফিরে যাও", "Back")}</Button>
             <Button variant="outlined" startIcon={<PrintIcon />} onClick={() => window.print()}>{bt("প্রিন্ট", "Print")}</Button>
             <Button variant="contained" color="secondary" startIcon={busy ? <CircularProgress size={18} color="inherit" /> : <PictureAsPdfIcon />}
               onClick={downloadPdf} disabled={busy || cards.length === 0}>

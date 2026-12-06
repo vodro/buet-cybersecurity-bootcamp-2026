@@ -25,7 +25,7 @@ On a group's first login, it must write its members' names (5 boxes, more can be
 
 On the **Admin** page, click **Download login cards (PDF)**: type the lab server's address (e.g. `http://192.168.1.50`), then download or print the A4 cards (10 per page) and hand them out. Extra groups can be added on the Admin page.
 
-Students on the same lab network open `http://<server-ip>` on their PCs.
+Students on the same lab network open `http://<server-ip>` on their PCs. That is the **home page**: one card per activity (the CTF at `/ctf`, Spot the Scam, ...). To add a card — a new page or an outside link such as slides — add one entry to [`client/src/activities.jsx`](client/src/activities.jsx) and rebuild (`docker compose up -d --build`).
 
 ## Keeping secrets out of the public repo
 

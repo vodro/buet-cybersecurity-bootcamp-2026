@@ -47,7 +47,7 @@ export default function Members() {
       const d = await api("/members", { method: "PUT", body: { names } });
       setUser(d.user);
       setSaved(true);
-      if (firstTime) navigate("/");
+      if (firstTime) navigate("/ctf");
     } catch (err) {
       setError(err.bi);
     } finally {

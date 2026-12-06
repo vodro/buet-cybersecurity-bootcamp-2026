@@ -11,6 +11,7 @@ import Challenges from "./pages/Challenges";
 import Scoreboard from "./pages/Scoreboard";
 import Admin from "./pages/Admin";
 import LoginCards from "./pages/LoginCards";
+import Home from "./pages/Home";
 
 function RequireLogin({ children, admin = false }) {
   const { user } = useAuth();
@@ -19,9 +20,9 @@ function RequireLogin({ children, admin = false }) {
     return <Box sx={{ display: "grid", placeItems: "center", minHeight: "100vh" }}><CircularProgress /></Box>;
   }
   if (!user) return <Navigate to="/login" replace />;
-  if (admin && !user.is_admin) return <Navigate to="/" replace />;
+  if (admin && !user.is_admin) return <Navigate to="/ctf" replace />;
   // First login: the group writes its members' names before anything else.
-  if (user.needs_members && location.pathname !== "/members") return <Navigate to="/members" replace />;
+  if (user.needs_members && location.pathname !== "/ctf/members") return <Navigate to="/ctf/members" replace />;
   return children;
 }
 
@@ -33,12 +34,15 @@ export default function App() {
       <Route path="/dns" element={<DnsPhonebook />} />
       <Route path="/takapay-gift" element={<TakaPay />} />
       <Route path="/spot-the-scam" element={<SpotTheScam />} />
-      <Route element={<RequireLogin><Layout /></RequireLogin>}>
-        <Route path="/" element={<Challenges />} />
-        <Route path="/scoreboard" element={<Scoreboard />} />
-        <Route path="/members" element={<Members />} />
-        <Route path="/admin" element={<RequireLogin admin><Admin /></RequireLogin>} />
-        <Route path="/admin/cards" element={<RequireLogin admin><LoginCards /></RequireLogin>} />
+      {/* Home page: one card per activity (see src/activities.jsx) */}
+      <Route path="/" element={<Home />} />
+      {/* The CTF, behind login */}
+      <Route path="/ctf" element={<RequireLogin><Layout /></RequireLogin>}>
+        <Route index element={<Challenges />} />
+        <Route path="scoreboard" element={<Scoreboard />} />
+        <Route path="members" element={<Members />} />
+        <Route path="admin" element={<RequireLogin admin><Admin /></RequireLogin>} />
+        <Route path="admin/cards" element={<RequireLogin admin><LoginCards /></RequireLogin>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

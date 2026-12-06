@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Avatar, Box, Button, ButtonBase, Card, CircularProgress, Stack, Tooltip, Typography } from "@mui/material";
+import { Alert, Avatar, Box, Button, ButtonBase, Card, CircularProgress, Link, Stack, Tooltip, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
 import { keyframes } from "@emotion/react";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
@@ -240,6 +241,10 @@ export default function SpotTheScam() {
             </Box>
           )}
         </Stack>
+
+        <Link component={RouterLink} to="/" underline="hover" sx={{ color: "rgba(255,255,255,0.85)", mt: "-8px !important" }}>
+          ← হোম / Home
+        </Link>
 
         {error && <Alert severity="error"><Bi variant="body2" bn={error.bn} en={error.en} /></Alert>}
         {!messages && !error && <Box sx={{ display: "grid", placeItems: "center", py: 8 }}><CircularProgress sx={{ color: "white" }} /></Box>}

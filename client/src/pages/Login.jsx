@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Alert, Box, Button, Card, CardContent, Stack, TextField } from "@mui/material";
+import { Alert, Box, Button, Card, CardContent, Link, Stack, TextField } from "@mui/material";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link as RouterLink, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { Bi, bt } from "../components/Bi";
 
@@ -13,7 +13,7 @@ export default function Login() {
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to="/ctf" replace />;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -21,7 +21,7 @@ export default function Login() {
     setBusy(true);
     try {
       await login(username, password);
-      navigate("/");
+      navigate("/ctf");
     } catch (err) {
       setError(err.bi);
     } finally {
@@ -59,6 +59,9 @@ export default function Login() {
             <Button type="submit" variant="contained" color="secondary" size="large" disabled={busy}>
               {bt("লগইন", "Log in")}
             </Button>
+            <Link component={RouterLink} to="/" underline="hover" sx={{ textAlign: "center" }}>
+              ← হোম / Home
+            </Link>
           </Stack>
         </CardContent>
       </Card>
