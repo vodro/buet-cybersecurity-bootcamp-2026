@@ -1,0 +1,39 @@
+import { Box, CircularProgress } from "@mui/material";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import Members from "./pages/Members";
+import { useAuth } from "./AuthContext";
+import Layout from "./components/Layout";
+import Login from "./pages/Login";
+import Challenges from "./pages/Challenges";
+import Scoreboard from "./pages/Scoreboard";
+import Admin from "./pages/Admin";
+import LoginCards from "./pages/LoginCards";
+
+function RequireLogin({ children, admin = false }) {
+  const { user } = useAuth();
+  const location = useLocation();
+  if (user === undefined) {
+    return <Box sx={{ display: "grid", placeItems: "center", minHeight: "100vh" }}><CircularProgress /></Box>;
+  }
+  if (!user) return <Navigate to="/login" replace />;
+  if (admin && !user.is_admin) return <Navigate to="/" replace />;
+  // First login: the group writes its members' names before anything else.
+  if (user.needs_members && location.pathname !== "/members") return <Navigate to="/members" replace />;
+  return children;
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route element={<RequireLogin><Layout /></RequireLogin>}>
+        <Route path="/" element={<Challenges />} />
+        <Route path="/scoreboard" element={<Scoreboard />} />
+        <Route path="/members" element={<Members />} />
+        <Route path="/admin" element={<RequireLogin admin><Admin /></RequireLogin>} />
+        <Route path="/admin/cards" element={<RequireLogin admin><LoginCards /></RequireLogin>} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}

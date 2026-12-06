@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# real flags — keep only the example in the public repo
+data/challenges.json
+
+# dependencies and builds
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

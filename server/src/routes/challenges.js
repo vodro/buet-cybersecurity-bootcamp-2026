@@ -1,0 +1,127 @@
+const express = require("express");
+const rateLimit = require("express-rate-limit");
+const db = require("../db");
+const { requireLogin } = require("../auth");
+
+const router = express.Router();
+router.use(requireLogin);
+// Groups must write their member names first.
+router.use((req, res, next) => {
+  if (req.session.user.needs_members) {
+    return res.status(403).json({
+      needs_members: true,
+      error: { en: "Write your group members' names first.", bn: "আগে তোমাদের গ্রুপের সদস্যদের নাম লেখো।" },
+    });
+  }
+  next();
+});
+
+// Answers are compared without caring about upper/lower case or extra spaces.
+const normalize = (s) => String(s || "").trim().replace(/\s+/g, "").toUpperCase();
+
+// {{BASE_URL}} in a description becomes this server's own address, e.g. http://192.168.1.50:8080
+const withBaseUrl = (text, req) => (text || "").replaceAll("{{BASE_URL}}", `${req.protocol}://${req.get("host")}`);
+
+router.get("/", async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      `SELECT c.id, c.sort_order, c.points, c.max_attempts,
+              c.title_en, c.title_bn, c.description_en, c.description_bn,
+              COALESCE(BOOL_OR(s.correct), FALSE) AS solved,
+              COUNT(s.id) FILTER (WHERE NOT s.correct)::int AS wrong_attempts,
+              (SELECT COUNT(DISTINCT s2.user_id)::int FROM submissions s2
+                 JOIN users u2 ON u2.id = s2.user_id
+                WHERE s2.challenge_id = c.id AND s2.correct AND NOT u2.is_admin) AS solves
+         FROM challenges c
+         LEFT JOIN submissions s ON s.challenge_id = c.id AND s.user_id = $1
+        WHERE c.visible
+        GROUP BY c.id
+        ORDER BY c.sort_order, c.id`,
+      [req.session.user.id]
+    );
+    res.json({
+      challenges: rows.map((c) => ({
+        id: c.id,
+        number: c.sort_order,
+        points: c.points,
+        title: { en: c.title_en, bn: c.title_bn },
+        description: { en: withBaseUrl(c.description_en, req), bn: withBaseUrl(c.description_bn, req) },
+        solved: c.solved,
+        solves: c.solves,
+        max_attempts: c.max_attempts,
+        attempts_left: c.max_attempts == null ? null : Math.max(0, c.max_attempts - c.wrong_attempts),
+      })),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+const submitLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => String(req.session.user?.id || req.ip),
+  message: { error: { en: "Slow down! Wait a minute and try again.", bn: "একটু ধীরে! এক মিনিট পরে আবার চেষ্টা করো।" } },
+});
+
+router.post("/:id/submit", submitLimiter, async (req, res, next) => {
+  try {
+    const userId = req.session.user.id;
+    const challengeId = Number(req.params.id);
+    const answer = String(req.body?.answer || "").slice(0, 200);
+    if (!answer.trim()) {
+      return res.status(400).json({ error: { en: "Type an answer first.", bn: "আগে একটি উত্তর লেখো।" } });
+    }
+
+    const { rows } = await db.query("SELECT id, flag, max_attempts FROM challenges WHERE id = $1 AND visible", [challengeId]);
+    const challenge = rows[0];
+    if (!challenge) return res.status(404).json({ error: { en: "Challenge not found.", bn: "চ্যালেঞ্জটি পাওয়া যায়নি।" } });
+
+    const prev = await db.query(
+      `SELECT COALESCE(BOOL_OR(correct), FALSE) AS solved,
+              COUNT(*) FILTER (WHERE NOT correct)::int AS wrong
+         FROM submissions WHERE user_id = $1 AND challenge_id = $2`,
+      [userId, challengeId]
+    );
+    const { solved, wrong } = prev.rows[0];
+    // Already solved: practice try. The answer is checked, but nothing is saved and no points are given.
+    if (solved) {
+      const practiceCorrect = normalize(answer) === normalize(challenge.flag);
+      return res.json({
+        correct: practiceCorrect,
+        practice: true,
+        message: practiceCorrect
+          ? { en: "Correct! (Practice: no new points.)", bn: "সঠিক! (অনুশীলন: নতুন পয়েন্ট নেই।)" }
+          : { en: "Not correct. Try again! (Practice)", bn: "সঠিক হয়নি। আবার চেষ্টা করো! (অনুশীলন)" },
+      });
+    }
+    if (challenge.max_attempts != null && wrong >= challenge.max_attempts) {
+      return res.status(403).json({ error: { en: "No attempts left for this challenge.", bn: "এই চ্যালেঞ্জে আর কোনো চেষ্টা বাকি নেই।" } });
+    }
+
+    const correct = normalize(answer) === normalize(challenge.flag);
+    await db.query(
+      "INSERT INTO submissions (user_id, challenge_id, answer, correct) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING",
+      [userId, challengeId, answer, correct]
+    );
+
+    const attemptsLeft = challenge.max_attempts == null ? null : Math.max(0, challenge.max_attempts - wrong - (correct ? 0 : 1));
+    if (correct) {
+      return res.json({ correct: true, message: { en: "Correct! Well done.", bn: "সঠিক! খুব ভালো।" } });
+    }
+    res.json({
+      correct: false,
+      attempts_left: attemptsLeft,
+      message:
+        attemptsLeft === 0
+          ? { en: "Not correct, and no attempts are left for this challenge.", bn: "সঠিক হয়নি, আর এই চ্যালেঞ্জে কোনো চেষ্টা বাকি নেই।" }
+          : { en: "Not correct. Try again!", bn: "সঠিক হয়নি। আবার চেষ্টা করো!" },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+module.exports = router;

@@ -1,0 +1,29 @@
+{
+  "_readme": "Example only. Copy to data/challenges.json and write the real challenges there. data/challenges.json is gitignored so real flags never reach the public repo. {{BASE_URL}} is replaced with the server's own address. Text in `backticks` is shown in a monospace box.",
+  "challenges": [
+    {
+      "slug": "example-maths",
+      "order": 1,
+      "points": 10,
+      "title": { "en": "Example: Maths", "bn": "উদাহরণ: গণিত" },
+      "description": {
+        "en": "What is 3 + 4?\nWrite your answer inside HEAT{ }.",
+        "bn": "৩ + ৪ = কত?\nউত্তরটি HEAT{ } এর ভেতরে লেখো।"
+      },
+      "hint": { "en": "Count on your fingers!", "bn": "আঙুলে গুনে দেখো!" },
+      "flag": "HEAT{7}"
+    },
+    {
+      "slug": "example-one-attempt",
+      "order": 2,
+      "points": 10,
+      "max_attempts": 1,
+      "title": { "en": "Example: One Attempt", "bn": "উদাহরণ: একবার চেষ্টা" },
+      "description": {
+        "en": "Which is a colour?\nA) `cat`\nB) `blue`\nAnswer like this: HEAT{letter}. Only 1 attempt!",
+        "bn": "কোনটি একটি রং?\nA) `cat`\nB) `blue`\nউত্তর এভাবে লেখো: HEAT{অক্ষর}। মাত্র ১ বার চেষ্টা করা যাবে!"
+      },
+      "flag": "HEAT{B}"
+    }
+  ]
+}

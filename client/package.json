@@ -1,0 +1,29 @@
+{
+  "name": "heat-ctf-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.0",
+    "@fontsource/noto-sans-bengali": "5.1.1",
+    "@fontsource/roboto": "5.1.1",
+    "@mui/icons-material": "6.4.0",
+    "@mui/material": "6.4.0",
+    "canvas-confetti": "1.9.3",
+    "html2canvas": "1.4.1",
+    "jspdf": "2.5.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "5.4.11"
+  }
+}

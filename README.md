@@ -1,0 +1,88 @@
+# HEAT Cybersecurity CTF
+
+A small, bilingual (বাংলা / English) Capture the Flag website for the HEAT Cybersecurity and Digital Wellbeing Bootcamp for Class 9–10 students, Department of CSE, BUET.
+
+- **Frontend:** React + MUI (Material UI), Bangla font bundled (works without internet)
+- **Backend:** Node.js + Express
+- **Database:** PostgreSQL
+- Everything runs with **Docker Compose**.
+
+## Quick start
+
+```bash
+cp .env.example .env                                    # then change every password in .env
+cp data/challenges.example.json data/challenges.json    # then write the real challenges
+docker compose up -d --build
+```
+
+Open `http://<server-ip>:8080` (or the `APP_PORT` you chose) and log in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `.env`.
+
+On first start, **20 group accounts** are created: `G01` … `G20`, each with a random 2-digit password (set `DEFAULT_GROUPS` and `GROUP_PREFIX` in `.env` to change this). They are created only once, so a group you delete stays deleted. Usernames are not case-sensitive (`G01` = `g01`).
+
+On a group's first login, it must write its members' names (5 boxes, more can be added, up to 10) before it can see the challenges. Groups can edit the names later on the **Members** page; the Admin page shows them under each group.
+
+On the **Admin** page, click **Download login cards (PDF)**: type the lab server's address (e.g. `http://192.168.1.50:8080`), then download or print the A4 cards (10 per page) and hand them out. Extra groups can be added on the Admin page.
+
+Students on the same lab network open `http://<server-ip>:8080` on their PCs.
+
+## Keeping secrets out of the public repo
+
+| File | Committed? | What it holds |
+| --- | --- | --- |
+| `.env.example` | yes | Settings with placeholder values |
+| `.env` | **no** | Real passwords and the session secret |
+| `data/challenges.example.json` | yes | Two example challenges with fake flags |
+| `data/challenges.json` | **no** | The real challenges and flags |
+
+`data/` is mounted read-only into the app container, so flags are never baked into the Docker image.
+
+## Challenges file
+
+Each challenge in `data/challenges.json`:
+
+```json
+{
+  "slug": "shift-3",
+  "order": 4,
+  "points": 10,
+  "max_attempts": 1,
+  "title": { "en": "Shift 3", "bn": "শিফট ৩" },
+  "description": { "en": "...", "bn": "..." },
+  "hint": { "en": "...", "bn": "..." },
+  "flag": "HEAT{...}"
+}
+```
+
+- `max_attempts` is optional (leave it out for unlimited tries).
+- In descriptions, `` `text` `` is shown in a code box, new lines are kept, and `{{BASE_URL}}` becomes the server's own address.
+- Answers are checked without caring about upper/lower case or spaces.
+- Challenges are reloaded on every start: edit the file, then run `docker compose restart app`.
+
+## Useful commands
+
+```bash
+docker compose logs -f app       # see what the app is doing
+docker compose restart app       # reload challenges after editing the file
+docker compose down              # stop (data is kept)
+docker compose down -v           # stop and DELETE all data (accounts, answers)
+```
+
+## Local development without Docker
+
+Run PostgreSQL somewhere, then:
+
+```bash
+cd server && npm install && DATABASE_URL=postgres://... SESSION_SECRET=dev ADMIN_USERNAME=admin ADMIN_PASSWORD=admin DATA_DIR=../data npm run dev
+cd client && npm install && npm run dev      # http://localhost:5173, API calls go to port 3000
+```
+
+## API
+
+| Method | Path | Who |
+| --- | --- | --- |
+| POST | `/api/auth/login`, `/api/auth/logout` | anyone |
+| GET | `/api/auth/me`, `/api/config` | anyone |
+| GET | `/api/challenges` | logged in (flags are never sent) |
+| POST | `/api/challenges/:id/submit` | logged in |
+| GET | `/api/scoreboard` | logged in |
+| GET / POST / DELETE | `/api/admin/users` | admin |
