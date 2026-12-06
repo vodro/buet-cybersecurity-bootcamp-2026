@@ -4,6 +4,7 @@
 const express = require("express");
 const rateLimit = require("express-rate-limit");
 const { getPages } = require("../setup");
+const { lookup, cleanName } = require("../dnsLookup");
 
 const router = express.Router();
 router.use(
@@ -16,23 +17,20 @@ router.use(
   })
 );
 
-// Turn "HTTP://www.MySchool.example/home" into "www.myschool.example"
-const cleanName = (s) =>
-  String(s || "").trim().toLowerCase().replace(/^[a-z]+:\/\//, "").split(/[/?#]/)[0].replace(/:\d+$/, "").replace(/\.$/, "");
-
-// DNS phonebook lookup
-router.get("/dns", (req, res) => {
-  const name = cleanName(req.query.name);
-  if (!name) {
-    return res.status(400).json({ error: { en: "Type a website name.", bn: "একটি ওয়েবসাইটের নাম লেখো।" } });
+// DNS phonebook: a real DNS lookup, like the nslookup command
+router.get("/dns", async (req, res, next) => {
+  try {
+    if (!cleanName(req.query.name)) {
+      return res.status(400).json({ error: { en: "Type a website name.", bn: "একটি ওয়েবসাইটের নাম লেখো।" } });
+    }
+    const r = await lookup(req.query.name);
+    if (r.invalid) {
+      return res.json({ found: false, invalid: true, name: r.name });
+    }
+    res.json({ found: r.ips.length > 0, name: r.name, ips: r.ips, ip: r.ips[0] || null, server: r.server, offline: !!r.offline });
+  } catch (err) {
+    next(err);
   }
-  const records = getPages().dns?.records || {};
-  const table = Object.fromEntries(Object.entries(records).map(([k, v]) => [cleanName(k), v]));
-  const ip = table[name] ?? table[`www.${name}`] ?? table[name.replace(/^www\./, "")];
-  if (!ip) {
-    return res.json({ found: false, name });
-  }
-  res.json({ found: true, name: table[name] ? name : Object.keys(table).find((k) => table[k] === ip), ip });
 });
 
 // TakaPay "Report this page": the student must say which address is really in the address bar.

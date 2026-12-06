@@ -16,7 +16,27 @@ const pop = keyframes`
   100% { transform: scale(1); }
 `;
 
-// Challenge 3: type a website name, the "phonebook" answers with its IP address.
+// Looks like the output of the real `nslookup` command.
+function NslookupOutput({ result }) {
+  const lines = [`> nslookup ${result.name}`, `Server:   ${result.server || "DNS"}`, ""];
+  if (result.found) {
+    lines.push("Non-authoritative answer:");
+    result.ips.forEach((ip) => lines.push(`Name:     ${result.name}`, `Address:  ${ip}`));
+  } else {
+    lines.push(`** server can't find ${result.name}: NXDOMAIN`);
+  }
+  return (
+    <Box>
+      <Typography variant="overline" color="secondary">nslookup</Typography>
+      <Box component="pre" sx={{ m: 0, p: 2, bgcolor: "#0F1E2E", color: "#7CF2C4", borderRadius: 2, fontSize: 14,
+        fontFamily: '"Courier New", monospace', overflowX: "auto", animation: `${pop} 0.4s ease-out` }}>
+        {lines.join("\n")}
+      </Box>
+    </Box>
+  );
+}
+
+// Challenge 3: type a website name, the "phonebook" (real DNS) answers with its IP address.
 export default function DnsPhonebook() {
   const [name, setName] = useState("");
   const [searching, setSearching] = useState(false);
@@ -64,7 +84,7 @@ export default function DnsPhonebook() {
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} component="form" onSubmit={lookup}>
                 <TextField
                   label={bt("ওয়েবসাইটের নাম", "Website name")}
-                  placeholder="www.example.com"
+                  placeholder="example.com"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   autoFocus
@@ -85,13 +105,17 @@ export default function DnsPhonebook() {
 
               {error && <Alert severity="error"><Bi variant="body2" bn={error.bn} en={error.en} /></Alert>}
 
+              {result && !result.invalid && <NslookupOutput result={result} />}
+
               {result && result.found && (
                 <Box sx={{ border: "2px solid", borderColor: "success.main", bgcolor: "#EAF6EC", borderRadius: 3, p: 3, textAlign: "center", animation: `${pop} 0.5s ease-out` }}>
                   <Bi variant="body2" bn="পাওয়া গেছে!" en="Found it!" sx={{ mb: 1.5 }} />
                   <Stack spacing={0.5} alignItems="center">
                     <Typography sx={{ fontFamily: '"Courier New", monospace', fontWeight: 700, fontSize: 18, overflowWrap: "anywhere" }}>{result.name}</Typography>
                     <ArrowForwardIcon color="success" sx={{ transform: "rotate(90deg)" }} />
-                    <Typography sx={{ fontFamily: '"Courier New", monospace', fontWeight: 800, fontSize: 30, color: "success.dark" }}>{result.ip}</Typography>
+                    {result.ips.map((ip) => (
+                      <Typography key={ip} sx={{ fontFamily: '"Courier New", monospace', fontWeight: 800, fontSize: 30, color: "success.dark" }}>{ip}</Typography>
+                    ))}
                   </Stack>
                   <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1.5 }}>
                     আইপি অ্যাড্রেস / IP address
@@ -99,10 +123,22 @@ export default function DnsPhonebook() {
                 </Box>
               )}
 
+              {result?.offline && (
+                <Alert severity="info">
+                  <Bi variant="body2" bn="এখন ইন্টারনেট নেই, তাই সংরক্ষিত তালিকা থেকে দেখানো হচ্ছে।"
+                    en="There is no internet right now, so this comes from a saved list." />
+                </Alert>
+              )}
+
               {result && !result.found && (
                 <Alert severity="warning">
-                  <Bi variant="body2" bn={`"${result.name}" নামটি ফোনবুকে নেই। বানান ঠিক আছে কিনা দেখো।`}
-                    en={`"${result.name}" is not in the phonebook. Check the spelling.`} />
+                  {result.invalid ? (
+                    <Bi variant="body2" bn={`"${result.name}" সঠিক ওয়েবসাইটের নাম নয়। যেমন লেখো: example.com`}
+                      en={`"${result.name}" is not a valid website name. Write it like: example.com`} />
+                  ) : (
+                    <Bi variant="body2" bn={`"${result.name}" নামের কোনো ওয়েবসাইট পাওয়া যায়নি। বানান ঠিক আছে কিনা দেখো।`}
+                      en={`No website called "${result.name}" was found. Check the spelling.`} />
+                  )}
                 </Alert>
               )}
 
@@ -112,7 +148,7 @@ export default function DnsPhonebook() {
                   <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
                     {history.map((h) => (
                       <Chip key={h.name} variant="outlined" color={h.found ? "success" : "default"}
-                        label={h.found ? `${h.name} → ${h.ip}` : `${h.name} → ?`} sx={{ fontFamily: "monospace" }} />
+                        label={h.found ? `${h.name} → ${h.ips[0]}` : `${h.name} → ?`} sx={{ fontFamily: "monospace" }} />
                     ))}
                   </Stack>
                 </Box>

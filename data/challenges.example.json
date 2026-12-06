@@ -1,5 +1,5 @@
 {
-  "_readme": "Example only. Copy to data/challenges.json and write the real challenges there. data/challenges.json is gitignored so real flags never reach the public repo. {{BASE_URL}} is replaced with the server's own address. Text in `backticks` is shown in a monospace box.",
+  "_readme": "Example only. Copy to data/challenges.json and write the real challenges there. data/challenges.json is gitignored so real flags never reach the public repo. {{BASE_URL}} is replaced with the server's own address. Text in `backticks` is shown in a monospace box. A challenge with \"dns_flag\": \"<website>\" also accepts HEAT{<that website's live IP>}. pages.dns.records is a backup list for when there is no internet.",
   "challenges": [
     {
       "slug": "example-maths",
@@ -38,8 +38,7 @@
   "pages": {
     "dns": {
       "records": {
-        "www.example-school.example": "10.0.0.1",
-        "www.example-news.example": "10.0.0.2"
+        "example.com": "93.184.215.14"
       }
     },
     "takapay": {

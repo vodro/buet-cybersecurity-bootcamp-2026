@@ -42,6 +42,9 @@ CREATE TABLE IF NOT EXISTS challenges (
   visible        BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+-- If set, HEAT{<live IP address of this website>} is also a correct answer (challenge 3).
+ALTER TABLE challenges ADD COLUMN IF NOT EXISTS dns_flag TEXT;
+
 CREATE TABLE IF NOT EXISTS submissions (
   id           SERIAL PRIMARY KEY,
   user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

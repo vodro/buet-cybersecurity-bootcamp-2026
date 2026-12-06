@@ -3,6 +3,7 @@ const rateLimit = require("express-rate-limit");
 const db = require("../db");
 const { requireLogin } = require("../auth");
 const { baseUrl } = require("../baseUrl");
+const { lookup } = require("../dnsLookup");
 
 const router = express.Router();
 router.use(requireLogin);
@@ -19,6 +20,20 @@ router.use((req, res, next) => {
 
 // Answers are compared without caring about upper/lower case or extra spaces.
 const normalize = (s) => String(s || "").trim().replace(/\s+/g, "").toUpperCase();
+
+// The saved flag is always correct. If the challenge names a website (dns_flag),
+// HEAT{<its live IP address>} is correct too, so a changed IP never breaks the challenge.
+async function isCorrect(challenge, answer) {
+  const given = normalize(answer);
+  if (given === normalize(challenge.flag)) return true;
+  if (!challenge.dns_flag) return false;
+  try {
+    const { ips } = await lookup(challenge.dns_flag);
+    return ips.some((ip) => given === normalize(`HEAT{${ip}}`));
+  } catch {
+    return false;
+  }
+}
 
 // {{BASE_URL}} in a description becomes the server's address (PUBLIC_URL in .env), e.g. http://192.168.1.50:8080
 const withBaseUrl = (text, req) => (text || "").replaceAll("{{BASE_URL}}", baseUrl(req));
@@ -76,7 +91,7 @@ router.post("/:id/submit", submitLimiter, async (req, res, next) => {
       return res.status(400).json({ error: { en: "Type an answer first.", bn: "আগে একটি উত্তর লেখো।" } });
     }
 
-    const { rows } = await db.query("SELECT id, flag, max_attempts FROM challenges WHERE id = $1 AND visible", [challengeId]);
+    const { rows } = await db.query("SELECT id, flag, max_attempts, dns_flag FROM challenges WHERE id = $1 AND visible", [challengeId]);
     const challenge = rows[0];
     if (!challenge) return res.status(404).json({ error: { en: "Challenge not found.", bn: "চ্যালেঞ্জটি পাওয়া যায়নি।" } });
 
@@ -89,7 +104,7 @@ router.post("/:id/submit", submitLimiter, async (req, res, next) => {
     const { solved, wrong } = prev.rows[0];
     // Already solved: practice try. The answer is checked, but nothing is saved and no points are given.
     if (solved) {
-      const practiceCorrect = normalize(answer) === normalize(challenge.flag);
+      const practiceCorrect = await isCorrect(challenge, answer);
       return res.json({
         correct: practiceCorrect,
         practice: true,
@@ -102,7 +117,7 @@ router.post("/:id/submit", submitLimiter, async (req, res, next) => {
       return res.status(403).json({ error: { en: "No attempts left for this challenge.", bn: "এই চ্যালেঞ্জে আর কোনো চেষ্টা বাকি নেই।" } });
     }
 
-    const correct = normalize(answer) === normalize(challenge.flag);
+    const correct = await isCorrect(challenge, answer);
     await db.query(
       "INSERT INTO submissions (user_id, challenge_id, answer, correct) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING",
       [userId, challengeId, answer, correct]
