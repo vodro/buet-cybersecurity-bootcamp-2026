@@ -15,17 +15,17 @@ cp data/challenges.example.json data/challenges.json    # then write the real ch
 docker compose up -d --build
 ```
 
-Set `PUBLIC_URL` in `.env` to the server's address on the lab network, e.g. `http://192.168.1.50:8080` (find the IP with `ipconfig getifaddr en0` on Mac, `hostname -I` on Linux, `ipconfig` on Windows). Challenge links and login cards use this address, so student PCs can open them. After changing it, run `docker compose up -d`.
+Set `PUBLIC_URL` in `.env` to the server's address on the lab network, e.g. `http://192.168.1.50` (find the IP with `ipconfig getifaddr en0` on Mac, `hostname -I` on Linux, `ipconfig` on Windows). Challenge links and login cards use this address, so student PCs can open them. After changing it, run `docker compose up -d`.
 
-Open `http://<server-ip>:8080` (or the `APP_PORT` you chose) and log in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `.env`.
+Open `http://<server-ip>` (port 80, or the `APP_PORT` you chose) and log in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `.env`.
 
 On first start, **20 group accounts** are created: `G01` … `G20`, each with a random 2-digit password (set `DEFAULT_GROUPS` and `GROUP_PREFIX` in `.env` to change this). They are created only once, so a group you delete stays deleted. Usernames are not case-sensitive (`G01` = `g01`).
 
 On a group's first login, it must write its members' names (5 boxes, more can be added, up to 10) before it can see the challenges. Groups can edit the names later on the **Members** page; the Admin page shows them under each group.
 
-On the **Admin** page, click **Download login cards (PDF)**: type the lab server's address (e.g. `http://192.168.1.50:8080`), then download or print the A4 cards (10 per page) and hand them out. Extra groups can be added on the Admin page.
+On the **Admin** page, click **Download login cards (PDF)**: type the lab server's address (e.g. `http://192.168.1.50`), then download or print the A4 cards (10 per page) and hand them out. Extra groups can be added on the Admin page.
 
-Students on the same lab network open `http://<server-ip>:8080` on their PCs.
+Students on the same lab network open `http://<server-ip>` on their PCs.
 
 ## Keeping secrets out of the public repo
 
