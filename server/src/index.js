@@ -39,6 +39,7 @@ app.get("/api/config", (req, res) => {
 });
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/members", require("./routes/members").router);
+app.use("/api/pages", require("./routes/pages"));
 app.use("/api/challenges", require("./routes/challenges"));
 app.use("/api/scoreboard", require("./routes/scoreboard").router);
 app.use("/api/admin", require("./routes/admin"));

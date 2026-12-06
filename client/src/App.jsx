@@ -1,6 +1,8 @@
 import { Box, CircularProgress } from "@mui/material";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Members from "./pages/Members";
+import DnsPhonebook from "./pages/DnsPhonebook";
+import TakaPay from "./pages/TakaPay";
 import { useAuth } from "./AuthContext";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
@@ -26,6 +28,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      {/* Challenge web pages: open without logging in */}
+      <Route path="/dns" element={<DnsPhonebook />} />
+      <Route path="/takapay-gift" element={<TakaPay />} />
       <Route element={<RequireLogin><Layout /></RequireLogin>}>
         <Route path="/" element={<Challenges />} />
         <Route path="/scoreboard" element={<Scoreboard />} />

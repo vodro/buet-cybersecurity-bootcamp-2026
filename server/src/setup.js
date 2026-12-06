@@ -68,8 +68,14 @@ function readChallengeFile() {
   return { challenges: [] };
 }
 
+// Settings for the challenge web pages (DNS phonebook, TakaPay), from the same private file.
+let pagesConfig = {};
+const getPages = () => pagesConfig;
+
 async function loadChallenges() {
-  const { challenges } = readChallengeFile();
+  const file = readChallengeFile();
+  const { challenges } = file;
+  pagesConfig = file.pages || {};
   for (const c of challenges) {
     await db.query(
       `INSERT INTO challenges
@@ -100,4 +106,4 @@ async function setup() {
   await loadChallenges();
 }
 
-module.exports = { setup };
+module.exports = { setup, getPages };

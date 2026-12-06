@@ -5,12 +5,18 @@
       "slug": "example-maths",
       "order": 1,
       "points": 10,
-      "title": { "en": "Example: Maths", "bn": "উদাহরণ: গণিত" },
+      "title": {
+        "en": "Example: Maths",
+        "bn": "উদাহরণ: গণিত"
+      },
       "description": {
         "en": "What is 3 + 4?\nWrite your answer inside HEAT{ }.",
         "bn": "৩ + ৪ = কত?\nউত্তরটি HEAT{ } এর ভেতরে লেখো।"
       },
-      "hint": { "en": "Count on your fingers!", "bn": "আঙুলে গুনে দেখো!" },
+      "hint": {
+        "en": "Count on your fingers!",
+        "bn": "আঙুলে গুনে দেখো!"
+      },
       "flag": "HEAT{7}"
     },
     {
@@ -18,12 +24,26 @@
       "order": 2,
       "points": 10,
       "max_attempts": 1,
-      "title": { "en": "Example: One Attempt", "bn": "উদাহরণ: একবার চেষ্টা" },
+      "title": {
+        "en": "Example: One Attempt",
+        "bn": "উদাহরণ: একবার চেষ্টা"
+      },
       "description": {
         "en": "Which is a colour?\nA) `cat`\nB) `blue`\nAnswer like this: HEAT{letter}. Only 1 attempt!",
         "bn": "কোনটি একটি রং?\nA) `cat`\nB) `blue`\nউত্তর এভাবে লেখো: HEAT{অক্ষর}। মাত্র ১ বার চেষ্টা করা যাবে!"
       },
       "flag": "HEAT{B}"
     }
-  ]
+  ],
+  "pages": {
+    "dns": {
+      "records": {
+        "www.example-school.example": "10.0.0.1",
+        "www.example-news.example": "10.0.0.2"
+      }
+    },
+    "takapay": {
+      "flag": "HEAT{EXAMPLE_FLAG}"
+    }
+  }
 }

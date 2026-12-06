@@ -60,6 +60,11 @@ Each challenge in `data/challenges.json`:
 - Answers are checked without caring about upper/lower case or spaces.
 - Challenges are reloaded on every start: edit the file, then run `docker compose restart app`.
 
+The same file has a `pages` section for the two challenge web pages (they open without logging in):
+
+- **`/dns`** — the DNS Phonebook: students type a website name and get its IP address from `pages.dns.records`.
+- **`/takapay-gift`** — a fake prize page (made-up brand "TakaPay"). Typing a PIN only shows a "You've been scammed" lesson; nothing typed is ever sent or saved. "Report this page" asks for the address shown in the browser's address bar and then reveals `pages.takapay.flag`.
+
 ## Useful commands
 
 ```bash
