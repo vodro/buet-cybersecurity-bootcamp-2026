@@ -10,10 +10,11 @@ A small, bilingual (বাংলা / English) Capture the Flag website for the 
 ## Quick start
 
 ```bash
-cp .env.example .env                                    # then change every password in .env
-cp data/challenges.example.json data/challenges.json    # then write the real challenges
+cp .env.example .env            # then change every password in .env
 docker compose up -d --build
 ```
+
+The real challenges (`data/challenges.json`) and the slides (`materials/`) are in the repo, so a fresh clone is ready to run. To update a running server later: `git pull`, then `docker compose up -d --build`.
 
 Set `PUBLIC_URL` in `.env` to the server's address on the lab network, e.g. `http://192.168.1.50` (find the IP with `ipconfig getifaddr en0` on Mac, `hostname -I` on Linux, `ipconfig` on Windows). Challenge links and login cards use this address, so student PCs can open them. After changing it, run `docker compose up -d`.
 
@@ -29,22 +30,24 @@ On the **Admin** page, click **Download login cards (PDF)**: type the lab server
 
 Students on the same lab network open `http://<server-ip>` on their PCs. That is the **home page**: one card per activity (the CTF at `/ctf`, Spot the Scam, ...). To add a card — a new page or an outside link such as slides — add one entry to [`client/src/activities.jsx`](client/src/activities.jsx) and rebuild (`docker compose up -d --build`).
 
-## Keeping secrets out of the public repo
+## What is in the repo
 
 | File | Committed? | What it holds |
 | --- | --- | --- |
 | `.env.example` | yes | Settings with placeholder values |
 | `.env` | **no** | Real passwords and the session secret |
-| `data/challenges.example.json` | yes | Two example challenges with fake flags |
-| `data/challenges.json` | **no** | The real challenges and flags |
+| `data/challenges.json` | yes | The real challenges, flags and solutions |
+| `data/challenges.example.json` | yes | Two example challenges with fake flags, used only when `challenges.json` is missing |
+| `materials/` (PDFs, `materials.json`) | yes | The slides and handouts, and who may see them |
 | `materials/materials.example.json` | yes | Example list for the Materials page |
-| `materials/*` (PDFs, `materials.json`) | **no** | The slides and handouts, and who may see them |
 
-`data/` and `materials/` are mounted read-only into the app container, so flags and PDFs are never baked into the Docker image.
+The flags and answer keys are public on purpose: this is a teaching event, not a locked-down contest. Only `.env` stays private, and so does any file named `*PRIVATE*` (it is git-ignored, and the site never serves it).
+
+`data/` and `materials/` are mounted read-only into the app container, so changing them needs no rebuild: `docker compose restart app` reloads the challenges, and new PDFs show up at once.
 
 ## Materials page
 
-The home page's **Materials** card opens `/materials`: slides and handouts as PDF files that open in a new tab (or download). Put the PDFs in `materials/` and list them in `materials/materials.json` (copy `materials/materials.example.json` to start). Each entry has `file`, `group`, `title`, and optional `time` and `description`, all in Bangla and English, plus `for`:
+The home page's **Materials** card opens `/materials`: slides and handouts as PDF files that open in a new tab (or download). The PDFs are in `materials/` and listed in `materials/materials.json` (`materials/materials.example.json` shows the format). Each entry has `file`, `group`, `title`, and optional `time` and `description`, all in Bangla and English, plus `for`:
 
 - `"for": "everyone"` — anyone on the lab network, no login.
 - `"for": "admin"` — only when logged in with the admin account (e.g. facilitator kits with answer keys). This is the default if `for` is missing.
@@ -74,6 +77,7 @@ Each challenge in `data/challenges.json`:
 - In descriptions and solutions, `` `text` `` is shown in a code box, new lines are kept, and `{{BASE_URL}}` becomes the server's own address.
 - Answers are checked without caring about upper/lower case or spaces.
 - Challenges are reloaded on every start: edit the file, then run `docker compose restart app`.
+- The file is the full list: a challenge that is no longer in it is hidden on the next start (points already won for it stay on the scoreboard). So if a server once started with the two examples, they disappear once the real file is there.
 
 The same file has a `pages` section for the web pages that open without logging in:
 
@@ -84,6 +88,7 @@ The same file has a `pages` section for the web pages that open without logging 
 ## Useful commands
 
 ```bash
+git pull && docker compose up -d --build   # update to the latest version from GitHub
 docker compose logs -f app       # see what the app is doing
 docker compose restart app       # reload challenges after editing the file
 docker compose down              # stop (data is kept)

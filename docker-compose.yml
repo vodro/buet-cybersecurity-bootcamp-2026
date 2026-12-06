@@ -25,9 +25,9 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       PORT: 3000
     volumes:
-      # Real flags live in data/challenges.json, which is never committed.
+      # The challenges (data/challenges.json): run "docker compose restart app" after editing.
       - ./data:/app/data:ro
-      # Slides and handouts for the Materials page (PDFs and materials.json, never committed).
+      # Slides and handouts for the Materials page (PDFs and materials.json), read on every request.
       - ./materials:/app/materials:ro
     ports:
       - "${APP_PORT:-80}:3000"

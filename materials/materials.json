@@ -1,0 +1,204 @@
+{
+  "_readme": "Which PDFs the Materials page shows, and to whom. for: everyone (no login) or admin (facilitators only). Only files listed here are served. The PRIVATE solutions deck must never be listed or copied here.",
+  "groups": [
+    {
+      "id": "slides",
+      "title": {
+        "bn": "সেশনের স্লাইড",
+        "en": "Session slides"
+      }
+    },
+    {
+      "id": "handouts",
+      "title": {
+        "bn": "হ্যান্ডআউট",
+        "en": "Handouts"
+      }
+    },
+    {
+      "id": "kits",
+      "title": {
+        "bn": "সহায়কদের কিট",
+        "en": "Facilitator kits"
+      }
+    }
+  ],
+  "items": [
+    {
+      "file": "00-Opening.pdf",
+      "group": "slides",
+      "for": "everyone",
+      "time": {
+        "bn": "সকাল ৯:৩০",
+        "en": "9:30 AM"
+      },
+      "title": {
+        "bn": "স্বাগতম",
+        "en": "Welcome"
+      },
+      "description": {
+        "bn": "দিনের পরিকল্পনা, নিয়ম আর নৈতিকতার শপথ",
+        "en": "Plan for the day, rules and the ethics pledge"
+      }
+    },
+    {
+      "file": "01-Session1-Web-Journey.pdf",
+      "group": "slides",
+      "for": "everyone",
+      "time": {
+        "bn": "সকাল ৯:৪৫",
+        "en": "9:45 AM"
+      },
+      "title": {
+        "bn": "সেশন ১: একটি ওয়েব পেজের গোপন যাত্রা",
+        "en": "Session 1: The secret journey of a web page"
+      },
+      "description": {
+        "bn": "ব্রাউজার, ডিএনএস, আইপি ঠিকানা আর HTTPS",
+        "en": "Browsers, DNS, IP addresses and HTTPS"
+      }
+    },
+    {
+      "file": "02-Session2-Crack-the-Code.pdf",
+      "group": "slides",
+      "for": "everyone",
+      "time": {
+        "bn": "সকাল ১০:৪৫",
+        "en": "10:45 AM"
+      },
+      "title": {
+        "bn": "সেশন ২: কোড ভাঙো!",
+        "en": "Session 2: Crack the code!"
+      },
+      "description": {
+        "bn": "পাসওয়ার্ড, তালার কোড আর সাইফার",
+        "en": "Passwords, lock codes and ciphers"
+      }
+    },
+    {
+      "file": "03-Session3-Spot-the-Scam.pdf",
+      "group": "slides",
+      "for": "everyone",
+      "time": {
+        "bn": "সকাল ১১:৪৫",
+        "en": "11:45 AM"
+      },
+      "title": {
+        "bn": "সেশন ৩: প্রতারণা ধরো!",
+        "en": "Session 3: Spot the scam"
+      },
+      "description": {
+        "bn": "প্রতারণার মেসেজ আর লিংক চেনা",
+        "en": "Telling scam messages and links apart"
+      }
+    },
+    {
+      "file": "04-Session4-What-is-CTF.pdf",
+      "group": "slides",
+      "for": "everyone",
+      "time": {
+        "bn": "দুপুর ২:০০",
+        "en": "2:00 PM"
+      },
+      "title": {
+        "bn": "সেশন ৪: সিটিএফ কী?",
+        "en": "Session 4: What is a CTF?"
+      },
+      "description": {
+        "bn": "ফ্ল্যাগ লেখার নিয়ম আর দুটি নমুনা ধাঁধা",
+        "en": "How to write a flag, and two sample puzzles"
+      }
+    },
+    {
+      "file": "05-Session5-Group-Challenge.pdf",
+      "group": "slides",
+      "for": "everyone",
+      "time": {
+        "bn": "দুপুর ২:৩০",
+        "en": "2:30 PM"
+      },
+      "title": {
+        "bn": "সেশন ৫: দলগত চ্যালেঞ্জ",
+        "en": "Session 5: Team CTF contest"
+      }
+    },
+    {
+      "file": "06-Results-Careers-Closing.pdf",
+      "group": "slides",
+      "for": "everyone",
+      "time": {
+        "bn": "বিকেল ৪:৩০",
+        "en": "4:30 PM"
+      },
+      "title": {
+        "bn": "ফলাফল, ক্যারিয়ার ও সমাপনী",
+        "en": "Results, careers and closing"
+      }
+    },
+    {
+      "file": "M5-CTF-Team-Handout.pdf",
+      "group": "handouts",
+      "for": "everyone",
+      "title": {
+        "bn": "সিটিএফ: দলের হ্যান্ডআউট",
+        "en": "CTF team handout"
+      },
+      "description": {
+        "bn": "কীভাবে শুরু করবে, ফ্ল্যাগ লেখার নিয়ম, চ্যালেঞ্জের হিসাব",
+        "en": "How to start, how to write a flag, challenge tracker"
+      }
+    },
+    {
+      "file": "M4-Ethics-Pledge.pdf",
+      "group": "handouts",
+      "for": "everyone",
+      "title": {
+        "bn": "নৈতিকতার শপথ",
+        "en": "Ethics pledge"
+      },
+      "description": {
+        "bn": "শপথের পোস্টার আর দলের শপথ কার্ড",
+        "en": "Pledge poster and team pledge cards"
+      }
+    },
+    {
+      "file": "M1-Session1-Roleplay-Kit.pdf",
+      "group": "kits",
+      "for": "admin",
+      "title": {
+        "bn": "কিট ১: সেশন ১-এর রোল-প্লে",
+        "en": "Kit 1: Session 1 role-play"
+      },
+      "description": {
+        "bn": "স্ক্রিপ্ট, রোল কার্ড, প্যাকেট আর ডিএনএস ফোনবুক",
+        "en": "Script, role cards, packets and DNS phonebook"
+      }
+    },
+    {
+      "file": "M2-Session2-Kit.pdf",
+      "group": "kits",
+      "for": "admin",
+      "title": {
+        "bn": "কিট ২: সেশন ২ (উত্তরসহ)",
+        "en": "Kit 2: Session 2 (with answers)"
+      },
+      "description": {
+        "bn": "লক গেম, ওয়ার্কশিট, একক চ্যালেঞ্জ আর উত্তর",
+        "en": "Lock game, worksheet, individual challenge and answers"
+      }
+    },
+    {
+      "file": "M3-Session3-Kit.pdf",
+      "group": "kits",
+      "for": "admin",
+      "title": {
+        "bn": "কিট ৩: সেশন ৩ (উত্তরসহ)",
+        "en": "Kit 3: Session 3 (with answers)"
+      },
+      "description": {
+        "bn": "নির্দেশনা, উত্তরপত্র, পোস্টার আর পরিবারের কার্ড",
+        "en": "Notes, answer key, poster and family cards"
+      }
+    }
+  ]
+}

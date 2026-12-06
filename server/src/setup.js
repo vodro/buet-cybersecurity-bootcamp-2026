@@ -53,7 +53,7 @@ async function ensureDefaultGroups() {
   console.log(`Created ${count} default group accounts (${prefix}01–${prefix}${String(count).padStart(2, "0")}).`);
 }
 
-// Real flags: data/challenges.json (never committed). Falls back to the example file.
+// The challenges: data/challenges.json. Falls back to the example file if it is missing.
 function readChallengeFile() {
   for (const name of ["challenges.json", "challenges.example.json"]) {
     const file = path.join(DATA_DIR, name);
@@ -98,6 +98,16 @@ async function loadChallenges() {
         c.solution?.en ?? null, c.solution?.bn ?? null,
       ]
     );
+  }
+  // The file is the full list: a challenge that is no longer in it is hidden (points already won
+  // for it stay on the scoreboard). This also clears out the two examples if the server once
+  // started without the real file.
+  if (challenges.length) {
+    const { rows } = await db.query(
+      "UPDATE challenges SET visible = FALSE WHERE visible AND NOT (slug = ANY($1::text[])) RETURNING slug",
+      [challenges.map((c) => c.slug)]
+    );
+    if (rows.length) console.log(`Hidden (not in the challenge file): ${rows.map((r) => r.slug).join(", ")}`);
   }
   console.log(`Loaded ${challenges.length} challenges.`);
 }

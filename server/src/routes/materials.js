@@ -1,6 +1,6 @@
 // The "Materials" page: slides and handouts as PDF files.
-// The PDFs are NOT in the public repo. They live in materials/ (gitignored), which is
-// mounted read-only into the container. materials/materials.json lists what is shown, and to whom:
+// The PDFs live in materials/, which is mounted read-only into the container.
+// materials/materials.json lists what is shown, and to whom:
 //   "for": "everyone"  - anyone on the lab network, no login
 //   "for": "admin"     - facilitators only (log in with the admin account); this is the default
 // Only files named in that list are ever served, and a file whose name contains "PRIVATE" never is.

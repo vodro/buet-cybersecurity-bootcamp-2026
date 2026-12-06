@@ -1,0 +1,694 @@
+{
+  "challenges": [
+    {
+      "slug": "warm-up",
+      "order": 1,
+      "points": 10,
+      "title": {
+        "en": "Warm Up",
+        "bn": "ওয়ার্ম আপ"
+      },
+      "description": {
+        "en": "What is 2 + 2?\nWrite your answer inside HEAT{ }, for example HEAT{7}.",
+        "bn": "২ + ২ = কত?\nউত্তরটি HEAT{ } এর ভেতরে ইংরেজিতে লেখো, যেমন HEAT{7}।"
+      },
+      "hint": {
+        "en": "Count on your fingers!",
+        "bn": "আঙুলে গুনে দেখো!"
+      },
+      "flag": "HEAT{4}",
+      "solution": {
+        "bn": "২ + ২ = ৪। উত্তর লিখতে হবে ইংরেজি অঙ্কে (4), বাংলা অঙ্কে (৪) নয়, আর HEAT{ }-এর ভেতরে।",
+        "en": "2 + 2 = 4. Write the answer with an English digit (4), not a Bangla one (৪), inside HEAT{ }."
+      }
+    },
+    {
+      "slug": "free-flag",
+      "order": 2,
+      "points": 10,
+      "title": {
+        "en": "Free Flag",
+        "bn": "ফ্রি ফ্ল্যাগ"
+      },
+      "description": {
+        "en": "Copy this flag exactly and submit it:\n`HEAT{CSE_BUET}`",
+        "bn": "এই ফ্ল্যাগটি হুবহু কপি করে জমা দাও:\n`HEAT{CSE_BUET}`"
+      },
+      "hint": {
+        "en": "Copy every letter, including the curly brackets { }.",
+        "bn": "বাঁকা বন্ধনী { } সহ প্রতিটি অক্ষর কপি করো।"
+      },
+      "flag": "HEAT{CSE_BUET}",
+      "solution": {
+        "bn": "এখানে কিছু খুঁজতে হয়নি: ফ্ল্যাগটা প্রশ্নেই দেওয়া ছিল। শুধু হুবহু কপি করে জমা দিতে হতো।\nবন্ধনী { } আর আন্ডারস্কোর _ লিখতে Shift চেপে ধরে রাখো।",
+        "en": "Nothing to find here: the flag was in the question. You only had to copy it exactly.\nHold Shift to type the braces { } and the underscore _."
+      }
+    },
+    {
+      "slug": "dns-phonebook",
+      "order": 3,
+      "points": 10,
+      "title": {
+        "en": "DNS Phonebook",
+        "bn": "ডিএনএস ফোনবুক"
+      },
+      "description": {
+        "en": "Open the DNS Phonebook page: {{BASE_URL}}/dns\nLook up the website of BUET's CSE department: `cse.buet.ac.bd`. What IP address does it give?\nAnswer like this: HEAT{IP address}",
+        "bn": "ডিএনএস ফোনবুক পেজটি খোলো: {{BASE_URL}}/dns\nবুয়েটের সিএসই বিভাগের ওয়েবসাইট খোঁজো: `cse.buet.ac.bd`। কোন আইপি অ্যাড্রেস দেখায়?\nউত্তর এভাবে লেখো: HEAT{আইপি অ্যাড্রেস}"
+      },
+      "hint": {
+        "en": "Type cse.buet.ac.bd exactly, without http://",
+        "bn": "cse.buet.ac.bd হুবহু লেখো, http:// ছাড়া।"
+      },
+      "flag": "HEAT{103.94.135.240}",
+      "dns_flag": "cse.buet.ac.bd",
+      "solution": {
+        "bn": "DNS ফোনবুক পেজ খোলো ({{BASE_URL}}/dns), সেখানে `cse.buet.ac.bd` লিখে খোঁজো। পেজটা যে আইপি ঠিকানা দেখায়, সেটাই উত্তর: HEAT{ }-এর ভেতরে বসাও। নিচের ফ্ল্যাগের আইপি, অথবা পেজটা এখন যে আইপি দেখায়, দুটোই সঠিক।\nমনে রাখো: DNS হলো ইন্টারনেটের ফোনবুক। নাম দিলে নম্বর (আইপি) দেয়।",
+        "en": "Open the DNS Phonebook page ({{BASE_URL}}/dns) and look up `cse.buet.ac.bd`. The IP address it shows is the answer: put it inside HEAT{ }. The IP in the flag below and the IP the page shows right now are both accepted.\nRemember: DNS is the internet's phonebook. Give it a name and it gives back a number (the IP)."
+      }
+    },
+    {
+      "slug": "shift-3",
+      "order": 4,
+      "points": 10,
+      "title": {
+        "en": "Shift 3",
+        "bn": "শিফট ৩"
+      },
+      "description": {
+        "en": "Every letter of this message was moved 3 places forward in the alphabet. Move each letter 3 places back to read it:\n`VWURQJ SDVVZRUG`\nJoin the words with _ (underscore).",
+        "bn": "এই বার্তার প্রতিটি অক্ষরকে বর্ণমালায় ৩ ঘর সামনে সরানো হয়েছে। পড়তে হলে প্রতিটি অক্ষর ৩ ঘর পেছনে সরাও:\n`VWURQJ SDVVZRUG`\nশব্দগুলো _ (আন্ডারস্কোর) দিয়ে জোড়া দাও।"
+      },
+      "hint": {
+        "en": "The first letter V becomes S.",
+        "bn": "প্রথম অক্ষর V হয়ে যায় S।"
+      },
+      "flag": "HEAT{STRONG_PASSWORD}",
+      "solution": {
+        "bn": "প্রতিটি অক্ষর ৩ ঘর পেছনে সরাও (সাইফার চাকা বা a–z স্ট্রিপে গোনো): V→S, W→T, U→R …\n`VWURQJ` → STRONG\n`SDVVZRUG` → PASSWORD\nদুই শব্দ _ দিয়ে জোড়া দাও।",
+        "en": "Move every letter 3 places back (count on the cipher wheel or the a–z strip): V→S, W→T, U→R …\n`VWURQJ` → STRONG\n`SDVVZRUG` → PASSWORD\nJoin the two words with _."
+      }
+    },
+    {
+      "slug": "count-the-lock",
+      "order": 5,
+      "points": 10,
+      "title": {
+        "en": "Count the Lock",
+        "bn": "তালার কোড গোনো"
+      },
+      "description": {
+        "en": "A bicycle lock has 4 dials. Each dial has the numbers 0 to 9.\nHow many different codes can the lock have? Write the number without commas.",
+        "bn": "একটি সাইকেল তালায় ৪টি চাকা (ডায়াল) আছে। প্রতিটি চাকায় ০ থেকে ৯ পর্যন্ত সংখ্যা আছে।\nতালাটির মোট কতগুলো আলাদা কোড হতে পারে? কমা ছাড়া সংখ্যাটি ইংরেজিতে লেখো।"
+      },
+      "hint": {
+        "en": "A lock with 3 dials has 10 × 10 × 10 = 1,000 codes.",
+        "bn": "৩টি চাকার তালায় কোড আছে ১০ × ১০ × ১০ = ১,০০০টি।"
+      },
+      "flag": "HEAT{10000}",
+      "solution": {
+        "bn": "প্রতিটি চাকায় ১০টি সংখ্যা (0–9), আর চাকা ৪টি। তাই মোট কোড = ১০ × ১০ × ১০ × ১০ = ১০,০০০ (0000 থেকে 9999)।\nউত্তরে কমা দেবে না।",
+        "en": "Each dial has 10 numbers (0–9), and there are 4 dials. So there are 10 × 10 × 10 × 10 = 10,000 codes (0000 to 9999).\nNo comma in the answer."
+      }
+    },
+    {
+      "slug": "strongest-password",
+      "order": 6,
+      "points": 10,
+      "max_attempts": 1,
+      "title": {
+        "en": "Strongest Password",
+        "bn": "সবচেয়ে শক্ত পাসওয়ার্ড"
+      },
+      "description": {
+        "en": "Which of these passwords is the hardest to guess?\nA) `123456`\nB) `rahim2011`\nC) `Dhaka@123`\nD) `mango river blue kite seven`\nAnswer like this: HEAT{letter}. Only 1 attempt!",
+        "bn": "নিচের কোন পাসওয়ার্ডটি অনুমান করা সবচেয়ে কঠিন?\nA) `123456`\nB) `rahim2011`\nC) `Dhaka@123`\nD) `mango river blue kite seven`\nউত্তর এভাবে লেখো: HEAT{অক্ষর}। মাত্র ১ বার চেষ্টা করা যাবে!"
+      },
+      "hint": {
+        "en": "Which kind of password took the longest to crack on the worksheet?",
+        "bn": "ওয়ার্কশিটে কোন ধরনের পাসওয়ার্ড ভাঙতে সবচেয়ে বেশি সময় লেগেছিল?"
+      },
+      "flag": "HEAT{D}",
+      "solution": {
+        "bn": "D সবচেয়ে শক্ত: ৫টি এলোমেলো শব্দ মিলে অনেক লম্বা, আবার মনে রাখাও সহজ।\nA (`123456`) পৃথিবীর সবচেয়ে বেশি ব্যবহার হওয়া পাসওয়ার্ড। B-তে নাম আর জন্মসাল, অনুমান করা সহজ। C (`Dhaka@123`) দেখতে কঠিন, কিন্তু খুব চেনা ধাঁচ: শহরের নাম + @ + 123।",
+        "en": "D is the strongest: five random words make it very long, and it is still easy to remember.\nA (`123456`) is the most used password in the world. B is a name plus a birth year, easy to guess. C (`Dhaka@123`) looks complex, but it is a very common pattern: a city name + @ + 123."
+      }
+    },
+    {
+      "slug": "rahims-password",
+      "order": 7,
+      "points": 10,
+      "title": {
+        "en": "Guess Rahim's Password",
+        "bn": "রহিমের পাসওয়ার্ড অনুমান করো"
+      },
+      "description": {
+        "en": "Rahim's public profile says:\nName: Rahim • Class 9 • Born: 14 March 2011 • Pet: a cat named Mishti\nRahim made his password from his pet's name followed by the year he was born. What is his password?\nUse small English letters and no spaces.",
+        "bn": "রহিমের পাবলিক প্রোফাইলে লেখা আছে:\nনাম: রহিম • নবম শ্রেণি • জন্ম: ১৪ মার্চ ২০১১ • পোষা প্রাণী: মিষ্টি (Mishti) নামের একটি বিড়াল\nরহিম তার পোষা প্রাণীর নামের পরে জন্মসাল বসিয়ে পাসওয়ার্ড বানিয়েছে। তার পাসওয়ার্ড কী?\nইংরেজি ছোট হাতের অক্ষরে, কোনো ফাঁকা জায়গা ছাড়া লেখো।"
+      },
+      "hint": {
+        "en": "Two facts from the profile: the cat and the year.",
+        "bn": "প্রোফাইলের দুটি তথ্য: বিড়াল আর সাল।"
+      },
+      "flag": "HEAT{mishti2011}",
+      "solution": {
+        "bn": "প্রোফাইলেই সব আছে: পোষা বিড়ালের নাম Mishti, জন্ম ২০১১ সালে। ছোট হাতের অক্ষরে জোড়া দিলে: mishti + 2011।\nশিক্ষা: যে তথ্য সবাই দেখতে পায় (নাম, জন্মসাল, পোষা প্রাণী), তা দিয়ে পাসওয়ার্ড বানাবে না।",
+        "en": "Everything is on the profile: the cat is called Mishti and Rahim was born in 2011. In small letters: mishti + 2011.\nLesson: never build a password from things everyone can see (name, birth year, pet)."
+      }
+    },
+    {
+      "slug": "check-before-you-click",
+      "order": 8,
+      "points": 10,
+      "title": {
+        "en": "Check Before You Click",
+        "bn": "ক্লিক করার আগে দেখো"
+      },
+      "description": {
+        "en": "You got this SMS:\n“TakaPay: Congratulations! You won 5,000 Tk. Claim within 10 minutes: {{BASE_URL}}/takapay-gift”\nOpen the link and look carefully. The flag is waiting for those who check before they type.",
+        "bn": "তুমি এই এসএমএসটি পেয়েছ:\n“TakaPay: অভিনন্দন! তুমি ৫,০০০ টাকা জিতেছ। ১০ মিনিটের মধ্যে নাও: {{BASE_URL}}/takapay-gift”\nলিংকটি খোলো এবং ভালো করে দেখো। যারা কিছু লেখার আগে যাচাই করে, ফ্ল্যাগ তাদের জন্য অপেক্ষা করছে।"
+      },
+      "hint": {
+        "en": "Before typing anything, look at the address bar. Does it say takapay.com?",
+        "bn": "কিছু লেখার আগে অ্যাড্রেস বার দেখো। সেখানে কি takapay.com লেখা আছে?"
+      },
+      "flag": "HEAT{CHECK_THE_ADDRESS_BAR}",
+      "solution": {
+        "bn": "পেজটা TakaPay-এর মতো দেখায়, কিন্তু ব্রাউজারের ওপরের অ্যাড্রেস বারে takapay.com নেই, আছে আমাদের ল্যাবের ঠিকানা। তাই পিন দেবে না!\nএর বদলে “এই পেজ রিপোর্ট করো” বোতামে চাপো, আর অ্যাড্রেস বারে যা লেখা আছে (http:// ছাড়া) তা লেখো। তখন পেজটাই ফ্ল্যাগ দেখাবে।",
+        "en": "The page looks like TakaPay, but the address bar at the top of the browser does not say takapay.com: it shows our lab's address. So never type your PIN!\nInstead, press “Report this page” and type what the address bar shows (without http://). The page then gives you the flag."
+      }
+    },
+    {
+      "slug": "secret-shift",
+      "order": 9,
+      "points": 10,
+      "title": {
+        "en": "Secret Shift",
+        "bn": "গোপন শিফট"
+      },
+      "description": {
+        "en": "This message hides one of the golden rules from Session 3. Every letter was moved forward by the same number, between 1 and 6:\n`SJAJW XMFWJ TYU`\nFind the shift and decode the message. Join the words with _ (underscore).",
+        "bn": "এই বার্তায় সেশন ৩-এর একটি সোনালি নিয়ম লুকানো আছে। প্রতিটি অক্ষরকে একই সংখ্যক ঘর সামনে সরানো হয়েছে, সংখ্যাটি ১ থেকে ৬-এর মধ্যে:\n`SJAJW XMFWJ TYU`\nশিফট খুঁজে বের করে বার্তাটি পড়ো। শব্দগুলো _ (আন্ডারস্কোর) দিয়ে জোড়া দাও।"
+      },
+      "hint": {
+        "en": "The shift is 5.",
+        "bn": "শিফট হলো ৫।"
+      },
+      "flag": "HEAT{NEVER_SHARE_OTP}",
+      "solution": {
+        "bn": "প্রথম শব্দ `SJAJW` নিয়ে শিফট ১, ২, ৩ … করে পেছনে সরিয়ে দেখো। শিফট ৫-এ অর্থ হয়: SJAJW → NEVER।\nপুরো বার্তা: `SJAJW XMFWJ TYU` → NEVER SHARE OTP। এটা সেশন ৩-এর সোনালি নিয়ম!",
+        "en": "Take the first word `SJAJW` and try moving it back by 1, 2, 3 … At shift 5 it makes sense: SJAJW → NEVER.\nThe whole message: `SJAJW XMFWJ TYU` → NEVER SHARE OTP. It is a golden rule from Session 3!"
+      }
+    },
+    {
+      "slug": "totally-secret-shift",
+      "order": 10,
+      "points": 10,
+      "title": {
+        "en": "Totally Secret Shift",
+        "bn": "পুরোপুরি গোপন শিফট"
+      },
+      "description": {
+        "en": "No clue this time! Every letter was moved forward by the same secret number:\n`JOLJR AOL SPUR`\nDecode the message. Join the words with _ (underscore).",
+        "bn": "এবার কোনো সূত্র নেই! প্রতিটি অক্ষরকে একই গোপন সংখ্যক ঘর সামনে সরানো হয়েছে:\n`JOLJR AOL SPUR`\nবার্তাটি পড়ো। শব্দগুলো _ (আন্ডারস্কোর) দিয়ে জোড়া দাও।"
+      },
+      "hint": {
+        "en": "AOL is a very common 3-letter English word.",
+        "bn": "AOL হলো ইংরেজির খুব পরিচিত একটি ৩ অক্ষরের শব্দ।"
+      },
+      "flag": "HEAT{CHECK_THE_LINK}",
+      "solution": {
+        "bn": "ইংরেজিতে সবচেয়ে বেশি আসা তিন অক্ষরের শব্দ THE। তাই ধরে নাও `AOL` = THE। T থেকে সামনে গুনলে ৭ ঘর পরে A আসে, তাই শিফট ৭। সব অক্ষর ৭ ঘর পেছনে সরাও:\n`JOLJR AOL SPUR` → CHECK THE LINK\n(অথবা শিফট ১ থেকে ২৫ একে একে চেষ্টা করো। একে বলে brute force।)",
+        "en": "The most common three-letter word in English is THE, so guess that `AOL` = THE. From T, counting forward 7 places gives A, so the shift is 7. Move every letter 7 places back:\n`JOLJR AOL SPUR` → CHECK THE LINK\n(Or try every shift from 1 to 25, one by one. That is called brute force.)"
+      }
+    }
+  ],
+  "pages": {
+    "dns": {
+      "_note": "Backup list, used only when the lab has no internet. Live DNS is used otherwise.",
+      "records": {
+        "cse.buet.ac.bd": "103.94.135.240",
+        "www.buet.ac.bd": "103.94.135.200",
+        "buet.ac.bd": "103.94.135.200"
+      }
+    },
+    "takapay": {
+      "flag": "HEAT{CHECK_THE_ADDRESS_BAR}"
+    },
+    "scam": {
+      "_note": "Spot the Scam (no login, no points): /spot-the-scam. Rounds are shown in this order. kind 'messages': SMS with answer real/fake; kind 'links': a web address with its real owner.",
+      "sets": [
+        {
+          "id": "cards",
+          "kind": "messages",
+          "title": {
+            "bn": "রাউন্ড ১: মেসেজ",
+            "en": "Round 1: Messages"
+          },
+          "subtitle": {
+            "bn": "দলে আলোচনা করো, তারপর বেছে নাও: আসল না ভুয়া?",
+            "en": "Talk it over with your team, then choose: real or fake?"
+          },
+          "items": [
+            {
+              "id": "c1",
+              "from": "Facebook Security",
+              "time": "9:12 AM",
+              "text": {
+                "bn": "আপনার পেজ কপিরাইট ভঙ্গের কারণে ২৪ ঘণ্টার মধ্যে বন্ধ করা হবে। আপিল করতে এখনই লগইন করুন: http://fb-page-help.example/login",
+                "en": "Your Page will be shut down within 24 hours for breaking copyright. To appeal, log in now: http://fb-page-help.example/login"
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "ভয় দেখাচ্ছে, তাড়া দিচ্ছে; আর লিংকটা facebook.com নয়।",
+                "en": "It scares you and rushes you, and the link is not facebook.com."
+              },
+              "note": {
+                "bn": "তোমার সত্যিই একটা ফেসবুক পেজ আছে",
+                "en": "You really do have a Facebook Page"
+              }
+            },
+            {
+              "id": "c2",
+              "from": "গণিত স্যার",
+              "time": "5:10 PM",
+              "text": {
+                "bn": "আগামীকাল বিকেল ৪টার কোচিং ৫টায় হবে। সবাই জ্যামিতি বক্স নিয়ে এসো।",
+                "en": "Tomorrow's 4 pm coaching class will be at 5 pm. Everyone, bring your geometry box."
+              },
+              "answer": "real",
+              "clue": {
+                "bn": "চেনা মানুষ; কিছু চাইছে না; কোনো লিংক নেই।",
+                "en": "Someone you know; it asks for nothing and has no link."
+              },
+              "note": {
+                "bn": "নম্বরটা তোমার ফোনে স্যারের নামে সেভ করা",
+                "en": "This number is saved in your phone under your teacher's name"
+              }
+            },
+            {
+              "id": "c3",
+              "from": "01XXXXXXX83",
+              "time": "10:05 AM",
+              "text": {
+                "bn": "অভিনন্দন! তুমি ২০,০০০ টাকার শিক্ষাবৃত্তি পেয়েছ। টাকা পেতে আজকের মধ্যে ৫০০ টাকা রেজিস্ট্রেশন ফি এই নম্বরে বিকাশ করো।",
+                "en": "Congratulations! You have won a 20,000 Tk scholarship. To get it, send a 500 Tk registration fee to this number by bKash today."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "টাকা পেতে আগে টাকা চাইছে; আর তুমি তো আবেদনই করোনি।",
+                "en": "It asks for money before you get money, and you never even applied."
+              }
+            },
+            {
+              "id": "c4",
+              "from": "Game Gift Center (Messenger)",
+              "time": "8:15 PM",
+              "text": {
+                "bn": "তোমার প্রিয় গেমে ১০,০০০ ফ্রি ডায়মন্ড! শুধু তোমার গেমের আইডি আর পাসওয়ার্ড পাঠাও।",
+                "en": "10,000 free diamonds in your favourite game! Just send your game ID and password."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "পাসওয়ার্ড চাইছে! কোনো আসল কোম্পানি কখনো পাসওয়ার্ড চায় না।",
+                "en": "It asks for your password! No real company ever does that."
+              }
+            },
+            {
+              "id": "c5",
+              "from": "Robi",
+              "time": "2:08 PM",
+              "text": {
+                "bn": "আপনার ৫০ টাকা রিচার্জ সফল হয়েছে। বর্তমান ব্যালান্স ৭২.৫০ টাকা।",
+                "en": "Your 50 Tk recharge was successful. Current balance: 72.50 Tk."
+              },
+              "answer": "real",
+              "clue": {
+                "bn": "তুমি যা করেছ তার সাথে মিলে যায়; কিছু চাইছে না।",
+                "en": "It matches what you just did, and it asks for nothing."
+              },
+              "note": {
+                "bn": "তুমি এইমাত্র দোকান থেকে রিচার্জ করেছ",
+                "en": "You just recharged at a shop"
+              }
+            },
+            {
+              "id": "c6",
+              "from": "01XXXXXXX52",
+              "time": "7:02 PM",
+              "text": {
+                "bn": "Cash In Tk 2,000.00 from 01XXXXXXX52 successful. Balance Tk 2,150.00.\n\nভাই, ভুল করে আপনার নম্বরে ২,০০০ টাকা চলে গেছে। দয়া করে এখনই ফেরত পাঠান, খুব বিপদে আছি।",
+                "en": "Cash In Tk 2,000.00 from 01XXXXXXX52 successful. Balance Tk 2,150.00.\n\nBrother, I sent 2,000 Tk to your number by mistake. Please send it back now, I am in big trouble."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "আসল মেসেজ আসে “bKash” নামে, সাধারণ নম্বর থেকে নয়। টাকা ফেরত দেওয়ার আগে অ্যাপে ব্যালান্স দেখো।",
+                "en": "Real messages come from “bKash”, not from an ordinary number. Check your balance in the app before sending anything back."
+              },
+              "note": {
+                "bn": "এই নম্বরে তোমার একটা বিকাশ অ্যাকাউন্ট আছে",
+                "en": "You have a bKash account on this number"
+              }
+            },
+            {
+              "id": "c7",
+              "from": "01XXXXXXX19",
+              "time": "3:40 PM",
+              "text": {
+                "bn": "ফ্রি ৫০ জিবি ইন্টারনেট! এই লিংকে ক্লিক করে ১০ জন বন্ধুকে শেয়ার করো: http://free-50gb-data.example",
+                "en": "Free 50 GB internet! Click this link and share it with 10 friends: http://free-50gb-data.example"
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "ফ্রি-র লোভ; অচেনা লিংক; আর বন্ধুদের কাছে ছড়াতে বলছে।",
+                "en": "A free gift to tempt you, an unknown link, and it asks you to spread it to friends."
+              }
+            },
+            {
+              "id": "c8",
+              "from": "01XXXXXXX06",
+              "time": "10:45 PM",
+              "text": {
+                "bn": "আপনার সিম আজ রাত ১২টায় বন্ধ হবে। চালু রাখতে আপনার এনআইডি নম্বর আর এইমাত্র পাওয়া ৬ অঙ্কের কোডটি এই নম্বরে পাঠান।",
+                "en": "Your SIM will be blocked at 12 midnight tonight. To keep it on, send your NID number and the 6-digit code you just got to this number."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "কোড আর এনআইডি চাইছে, আর ভয় দেখাচ্ছে। কোডটা আসলে প্রতারক নিজেই পাঠিয়েছে।",
+                "en": "It asks for a code and your NID, and it scares you. The scammer made that code arrive."
+              },
+              "note": {
+                "bn": "এইমাত্র তোমার ফোনে সত্যিই একটা ৬ অঙ্কের কোড এসেছে",
+                "en": "A 6-digit code really did just arrive on your phone"
+              }
+            },
+            {
+              "id": "c9",
+              "from": "Facebook",
+              "time": "8:55 AM",
+              "text": {
+                "bn": "আপনার ভেরিফিকেশন কোড 482913। এই কোড কাউকে দেবেন না।",
+                "en": "Your verification code is 482913. Don't share this code with anyone."
+              },
+              "answer": "real",
+              "clue": {
+                "bn": "তুমি নিজেই চেয়েছ; লিংক নেই। তবুও কোড কাউকে দেবে না!",
+                "en": "You asked for it yourself, and there is no link. Still, never give the code to anyone!"
+              },
+              "note": {
+                "bn": "তুমি নিজেই এইমাত্র লগইন করতে চেয়েছিলে",
+                "en": "You were trying to log in just now"
+              }
+            },
+            {
+              "id": "c10",
+              "from": "Easy Income BD (WhatsApp)",
+              "time": "12:30 PM",
+              "text": {
+                "bn": "ঘরে বসে দিনে ৫,০০০ টাকা আয়! শুধু ভিডিওতে লাইক দিন। শুরু করতে ১,০০০ টাকা রেজিস্ট্রেশন ফি দিন।",
+                "en": "Earn 5,000 Tk a day from home! Just like videos. Pay a 1,000 Tk registration fee to start."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "এত সহজে এত আয় হয় না; আর আগে ফি চাইছে।",
+                "en": "Nobody earns that much that easily, and it asks for a fee first."
+              }
+            },
+            {
+              "id": "c11",
+              "from": "Facebook",
+              "time": "9:30 PM",
+              "text": {
+                "bn": "একটি নতুন ডিভাইস থেকে আপনার অ্যাকাউন্টে লগইন হয়েছে। এটা আপনি না হলে অ্যাপের Settings-এ গিয়ে পাসওয়ার্ড বদলান।",
+                "en": "Your account was logged in from a new device. If this wasn't you, go to Settings in the app and change your password."
+              },
+              "answer": "real",
+              "clue": {
+                "bn": "কিছু চাইছে না; লিংক নেই; নিজে অ্যাপ খুলে দেখতে বলছে।",
+                "en": "It asks for nothing, has no link, and tells you to open the app yourself."
+              }
+            },
+            {
+              "id": "c12",
+              "from": "bKash",
+              "time": "11:20 AM",
+              "text": {
+                "bn": "ঈদ উপলক্ষে ৫০০ টাকা ক্যাশব্যাক! নিতে এখনই লগইন করুন: http://bkash-cashback.example",
+                "en": "500 Tk Eid cashback! Log in now to get it: http://bkash-cashback.example"
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "নাম bKash, কিন্তু লিংকটা bkash.com নয়।",
+                "en": "The name says bKash, but the link is not bkash.com."
+              },
+              "note": {
+                "bn": "ঈদের আর দুই দিন বাকি",
+                "en": "Eid is two days away"
+              }
+            }
+          ]
+        },
+        {
+          "id": "practice",
+          "kind": "messages",
+          "title": {
+            "bn": "রাউন্ড ২: আরও মেসেজ",
+            "en": "Round 2: More messages"
+          },
+          "subtitle": {
+            "bn": "এবার একটু দ্রুত। সূত্রগুলো মনে আছে?",
+            "en": "A little faster now. Remember the clues?"
+          },
+          "items": [
+            {
+              "id": "m1",
+              "from": "01XXXXXXX23",
+              "time": "10:02",
+              "text": {
+                "bn": "আপনার bKash অ্যাকাউন্ট ১০ মিনিটের মধ্যে বন্ধ হয়ে যাবে। যাচাই করতে এইমাত্র পাওয়া OTP কোডটি এই নম্বরে পাঠান।",
+                "en": "Your bKash account will be blocked in 10 minutes. Send the OTP code you just received to this number to verify."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "OTP চাইছে, ভয় আর তাড়াহুড়া দেখাচ্ছে, আর পাঠিয়েছে সাধারণ একটি মোবাইল নম্বর থেকে।",
+                "en": "It asks for your OTP, uses fear and urgency, and comes from an ordinary mobile number."
+              }
+            },
+            {
+              "id": "m2",
+              "from": "bKash",
+              "time": "09:47",
+              "text": {
+                "bn": "Cash In Tk 500.00 from 01XXXXXXX45 successful. Balance Tk 1,250.00. TrxID 9AB3XK2P.",
+                "en": "Cash In Tk 500.00 from 01XXXXXXX45 successful. Balance Tk 1,250.00. TrxID 9AB3XK2P."
+              },
+              "answer": "real",
+              "clue": {
+                "bn": "শুধু তথ্য দিচ্ছে, কিছু চাইছে না, কোনো লিংকও নেই।",
+                "en": "It only gives information. It asks for nothing and has no link."
+              }
+            },
+            {
+              "id": "m3",
+              "from": "01XXXXXXX44",
+              "time": "Yesterday",
+              "text": {
+                "bn": "অভিনন্দন! ঈদ লটারিতে আপনি ৫০,০০০ টাকা জিতেছেন। পুরস্কার পেতে ৫০০ টাকা প্রসেসিং ফি পাঠান।",
+                "en": "Congratulations! You won 50,000 Tk in the Eid lottery. Send a 500 Tk processing fee to get your prize."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "লোভ দেখাচ্ছে, তুমি কোনো লটারিতে অংশই নাওনি, আর টাকা পেতে টাকা দিতে বলছে।",
+                "en": "Greed: you never entered a lottery, and it asks you to pay money to receive money."
+              }
+            },
+            {
+              "id": "m4",
+              "from": "School",
+              "time": "Yesterday",
+              "text": {
+                "bn": "নবম শ্রেণির অর্ধবার্ষিক পরীক্ষা ১২ জানুয়ারি শুরু হবে। রুটিন নোটিশ বোর্ডে দেওয়া আছে।",
+                "en": "Class 9 half-yearly exams start on 12 January. The routine is on the notice board."
+              },
+              "answer": "real",
+              "clue": {
+                "bn": "পরিচিত জায়গা থেকে এসেছে, কিছু চাইছে না, কোনো লিংক নেই।",
+                "en": "From a source you know. It asks for nothing and has no link."
+              }
+            },
+            {
+              "id": "m5",
+              "from": "Nagad Bonus",
+              "time": "Mon",
+              "text": {
+                "bn": "১,০০০ টাকা বোনাস নিন! এখনই লগইন করুন: http://nagad-bonus.example/login",
+                "en": "Get a 1,000 Tk bonus! Log in now: http://nagad-bonus.example/login"
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "ওয়েবসাইটের নাম ভুয়া (nagad-bonus.example), আর বোনাসের লোভ দেখাচ্ছে।",
+                "en": "The website name is fake (nagad-bonus.example), and it tempts you with a bonus."
+              }
+            },
+            {
+              "id": "m6",
+              "from": "Rafi (Messenger)",
+              "time": "Mon",
+              "text": {
+                "bn": "জরুরি! আমি বিপদে আছি, এই নম্বরে ২,০০০ টাকা পাঠাও, কালকেই ফেরত দেব। কাউকে বলো না।",
+                "en": "Urgent! I'm in trouble. Send 2,000 Tk to this number, I'll return it tomorrow. Don't tell anyone."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "তাড়াহুড়া আর গোপন রাখতে বলছে। বন্ধুর অ্যাকাউন্ট হ্যাক হতে পারে, তাই আগে ফোন করে যাচাই করো।",
+                "en": "Urgency and secrecy. A friend's account can be hacked, so call them first to check."
+              }
+            },
+            {
+              "id": "m7",
+              "from": "Grameenphone",
+              "time": "Sun",
+              "text": {
+                "bn": "আপনার ১ জিবি ইন্টারনেট প্যাকের মেয়াদ আগামীকাল রাত ১১:৫৯-এ শেষ হবে। নবায়ন করতে *121# ডায়াল করুন।",
+                "en": "Your 1 GB internet pack expires tomorrow at 11:59 PM. Dial *121# to renew."
+              },
+              "answer": "real",
+              "clue": {
+                "bn": "কোনো পিন বা কোড চাইছে না, লিংক নেই, শুধু অফিসিয়াল ডায়াল কোড দিয়েছে।",
+                "en": "It asks for no PIN or code, has no link, and only gives the official dial code."
+              }
+            },
+            {
+              "id": "m8",
+              "from": "01XXXXXXX77",
+              "time": "Sun",
+              "text": {
+                "bn": "আমি bKash কাস্টমার কেয়ার থেকে বলছি। আপনার অ্যাকাউন্ট ঠিক করতে আপনার ফোনে পাঠানো কোডটি আমাকে বলুন।",
+                "en": "I am from bKash customer care. Tell me the code we sent to your phone so I can fix your account."
+              },
+              "answer": "fake",
+              "clue": {
+                "bn": "কোনো আসল কাস্টমার কেয়ার কখনো কোড চায় না, আর এটি একটি সাধারণ মোবাইল নম্বর।",
+                "en": "Real customer care never asks for your code, and this is an ordinary mobile number."
+              }
+            }
+          ]
+        },
+        {
+          "id": "links",
+          "kind": "links",
+          "title": {
+            "bn": "রাউন্ড ৩: লিংক গোয়েন্দা",
+            "en": "Round 3: Link detective"
+          },
+          "subtitle": {
+            "bn": "নামটা ডান দিক থেকে পড়ো। লিংকের আসল মালিক কে?",
+            "en": "Read the name from the right. Who really owns the link?"
+          },
+          "items": [
+            {
+              "id": "l1",
+              "url": "https://www.grameenphone.com/offers",
+              "answer": "real",
+              "owner": "grameenphone.com",
+              "clue": {
+                "bn": "www. শুধু সামনের অংশ। শেষের নামটা grameenphone.com, ঠিক আছে।",
+                "en": "www. is only the front part. The name at the end is grameenphone.com, which is right."
+              }
+            },
+            {
+              "id": "l2",
+              "url": "http://grameenphone.com-free-data.example/gift",
+              "answer": "fake",
+              "owner": "com-free-data.example",
+              "clue": {
+                "bn": "শুরুতে grameenphone.com দেখে ভুলো না। ডান দিক থেকে পড়ো: আসল মালিক com-free-data.example। ব্রাউজারও বলছে Not secure।",
+                "en": "Don't be fooled by grameenphone.com at the start. Read from the right: the real owner is com-free-data.example. The browser also says Not secure."
+              }
+            },
+            {
+              "id": "l3",
+              "url": "https://accounts.google.com/signin",
+              "answer": "real",
+              "owner": "google.com",
+              "clue": {
+                "bn": "accounts. শুধু সামনের অংশ। আসল মালিক google.com।",
+                "en": "accounts. is only the front part. The real owner is google.com."
+              }
+            },
+            {
+              "id": "l4",
+              "url": "https://g00gle-security.example/verify",
+              "answer": "fake",
+              "owner": "g00gle-security.example",
+              "clue": {
+                "bn": "o-এর জায়গায় 0 (শূন্য)! আর শেষে .example। তালা চিহ্ন থাকলেও এটা ভুয়া।",
+                "en": "A 0 (zero) instead of o! And it ends in .example. It has a lock, but it is still fake."
+              }
+            },
+            {
+              "id": "l5",
+              "url": "https://bkash.com.cashback-bd.example/login",
+              "answer": "fake",
+              "owner": "cashback-bd.example",
+              "clue": {
+                "bn": "bkash.com দিয়ে শুরু, কিন্তু শেষের নাম cashback-bd.example। তালা চিহ্ন মানেই আসল নয়।",
+                "en": "It starts with bkash.com, but the name at the end is cashback-bd.example. A lock does not mean real."
+              }
+            },
+            {
+              "id": "l6",
+              "url": "https://cse.buet.ac.bd/",
+              "answer": "real",
+              "owner": "buet.ac.bd",
+              "clue": {
+                "bn": "বাংলাদেশি সাইটে শেষের তিন টুকরো দেখো: buet.ac.bd। cse. শুধু সামনের অংশ।",
+                "en": "For Bangladeshi sites, look at the last three pieces: buet.ac.bd. cse. is only the front part."
+              }
+            },
+            {
+              "id": "l7",
+              "url": "http://buet-admission.example/apply",
+              "answer": "fake",
+              "owner": "buet-admission.example",
+              "clue": {
+                "bn": "BUET-এর ঠিকানা শেষ হয় buet.ac.bd দিয়ে। এটা শেষ হয়েছে .example দিয়ে।",
+                "en": "BUET's addresses end in buet.ac.bd. This one ends in .example."
+              }
+            },
+            {
+              "id": "l8",
+              "url": "https://www.nagad.com.bd/",
+              "answer": "real",
+              "owner": "nagad.com.bd",
+              "clue": {
+                "bn": "শেষের তিন টুকরো nagad.com.bd। এটাই নগদের আসল ঠিকানা।",
+                "en": "The last three pieces are nagad.com.bd. That is Nagad's real address."
+              }
+            },
+            {
+              "id": "l9",
+              "url": "http://robi-free-mb.example/claim",
+              "answer": "fake",
+              "owner": "robi-free-mb.example",
+              "clue": {
+                "bn": "ফ্রি এমবির লোভ, আর মালিক robi-free-mb.example, Robi নয়।",
+                "en": "Free MB to tempt you, and the owner is robi-free-mb.example, not Robi."
+              }
+            },
+            {
+              "id": "l10",
+              "url": "https://www.facebook.com/help",
+              "answer": "real",
+              "owner": "facebook.com",
+              "clue": {
+                "bn": "www. শুধু সামনের অংশ, শেষের নাম facebook.com।",
+                "en": "www. is only the front part; the name at the end is facebook.com."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
