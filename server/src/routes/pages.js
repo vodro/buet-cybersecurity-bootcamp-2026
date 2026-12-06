@@ -33,6 +33,24 @@ router.get("/dns", async (req, res, next) => {
   }
 });
 
+// Spot the Scam practice series (no login, no points).
+// Messages are sent WITHOUT their answers; each one is checked on its own.
+router.get("/scam", (req, res) => {
+  const messages = (getPages().scam?.messages || []).map(({ id, from, time, text }) => ({ id, from, time, text }));
+  res.json({ messages });
+});
+
+router.post("/scam/check", (req, res) => {
+  const m = (getPages().scam?.messages || []).find((x) => x.id === req.body?.id);
+  if (!m) return res.status(404).json({ error: { en: "Message not found.", bn: "বার্তাটি পাওয়া যায়নি।" } });
+  const choice = req.body?.answer;
+  if (choice !== "real" && choice !== "fake") {
+    return res.status(400).json({ error: { en: "Choose Real or Fake.", bn: "আসল বা ভুয়া বেছে নাও।" } });
+  }
+  // Practice: always show the right answer and why, so students learn from every message.
+  res.json({ correct: choice === m.answer, answer: m.answer, clue: m.clue });
+});
+
 // TakaPay "Report this page": the student must say which address is really in the address bar.
 router.post("/takapay/report", (req, res) => {
   const answer = cleanName(req.body?.answer);

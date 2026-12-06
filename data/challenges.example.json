@@ -1,5 +1,5 @@
 {
-  "_readme": "Example only. Copy to data/challenges.json and write the real challenges there. data/challenges.json is gitignored so real flags never reach the public repo. {{BASE_URL}} is replaced with the server's own address. Text in `backticks` is shown in a monospace box. A challenge with \"dns_flag\": \"<website>\" also accepts HEAT{<that website's live IP>}. pages.dns.records is a backup list for when there is no internet.",
+  "_readme": "Example only. Copy to data/challenges.json and write the real challenges there. data/challenges.json is gitignored so real flags never reach the public repo. {{BASE_URL}} is replaced with the server's own address. Text in `backticks` is shown in a monospace box. A challenge with \"dns_flag\": \"<website>\" also accepts HEAT{<that website's live IP>}. pages.dns.records is a backup list for when there is no internet. pages.scam.messages is the Spot the Scam practice series (answer: real or fake).",
   "challenges": [
     {
       "slug": "example-maths",
@@ -43,6 +43,39 @@
     },
     "takapay": {
       "flag": "HEAT{EXAMPLE_FLAG}"
+    },
+    "scam": {
+      "_note": "Spot the Scam practice (no login, no points): /spot-the-scam",
+      "messages": [
+        {
+          "id": "e1",
+          "from": "+8801700000000",
+          "time": "10:00",
+          "text": {
+            "bn": "আপনার কোডটি এই নম্বরে পাঠান।",
+            "en": "Send your code to this number."
+          },
+          "answer": "fake",
+          "clue": {
+            "bn": "কোড চাইছে।",
+            "en": "It asks for your code."
+          }
+        },
+        {
+          "id": "e2",
+          "from": "School",
+          "time": "09:00",
+          "text": {
+            "bn": "আগামীকাল স্কুল বন্ধ।",
+            "en": "School is closed tomorrow."
+          },
+          "answer": "real",
+          "clue": {
+            "bn": "কিছু চাইছে না।",
+            "en": "It asks for nothing."
+          }
+        }
+      ]
     }
   }
 }

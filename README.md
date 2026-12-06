@@ -63,6 +63,7 @@ Each challenge in `data/challenges.json`:
 The same file has a `pages` section for the two challenge web pages (they open without logging in):
 
 - **`/dns`** — the DNS Phonebook: students type a real website name (e.g. `cse.buet.ac.bd`) and the server does a live DNS lookup, shown like `nslookup` output. If the lab has no internet, `pages.dns.records` is used as a backup list. A challenge with `"dns_flag": "cse.buet.ac.bd"` accepts `HEAT{<live IP of that site>}`, so a changed IP never breaks it.
+- **`/spot-the-scam`** — Session 3 practice, not a CTF challenge (no login, no points): one SMS at a time, students choose Real or Fake and immediately see the answer and why, then a score screen. Messages and answers are in `pages.scam.messages`.
 - **`/takapay-gift`** — a fake prize page (made-up brand "TakaPay"). Typing a PIN only shows a "You've been scammed" lesson; nothing typed is ever sent or saved. "Report this page" asks for the address shown in the browser's address bar and then reveals `pages.takapay.flag`.
 
 ## Useful commands
