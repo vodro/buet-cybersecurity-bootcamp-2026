@@ -1,4 +1,4 @@
-// The address students use to reach this server, e.g. http://192.168.1.50
+// The address students use to reach this server, e.g. http://192.168.11.2
 // Set PUBLIC_URL in .env; otherwise use the address the visitor typed.
 function baseUrl(req) {
   const fromEnv = (process.env.PUBLIC_URL || "").trim().replace(/\/+$/, "");

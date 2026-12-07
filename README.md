@@ -16,7 +16,7 @@ docker compose up -d --build
 
 The real challenges (`data/challenges.json`) and the slides (`materials/`) are in the repo, so a fresh clone is ready to run. To update a running server later: `git pull`, then `docker compose up -d --build`.
 
-Set `PUBLIC_URL` in `.env` to the server's address on the lab network, e.g. `http://192.168.1.50` (find the IP with `ipconfig getifaddr en0` on Mac, `hostname -I` on Linux, `ipconfig` on Windows). Challenge links and login cards use this address, so student PCs can open them. After changing it, run `docker compose up -d`.
+Set `PUBLIC_URL` in `.env` to the server's address on the lab network, e.g. `http://192.168.11.2` (find the IP with `ipconfig getifaddr en0` on Mac, `hostname -I` on Linux, `ipconfig` on Windows). Challenge links and login cards use this address, so student PCs can open them. After changing it, run `docker compose up -d`.
 
 Open `http://<server-ip>` (port 80, or the `APP_PORT` you chose) and log in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `.env`.
 
@@ -24,7 +24,7 @@ On first start, **20 group accounts** are created: `G01` … `G20`, each with a 
 
 On a group's first login, it must write its members' names (5 boxes, more can be added, up to 10) before it can see the challenges. Groups can edit the names later on the **Members** page; the Admin page shows them under each group.
 
-On the **Admin** page, click **Download login cards (PDF)**: type the lab server's address (e.g. `http://192.168.1.50`), then download or print the A4 cards (10 per page) and hand them out. Extra groups can be added on the Admin page.
+On the **Admin** page, click **Download login cards (PDF)**: type the lab server's address (e.g. `http://192.168.11.2`), then download or print the A4 cards (10 per page) and hand them out. Extra groups can be added on the Admin page.
 
 **CTF solutions switch.** The Admin page has a **CTF solutions** card. It is off by default. When the contest is over, turn it on (it asks you to confirm): every group then sees a **See the solution** button on each challenge, with the solution and the flag. While it is on, answers are practice only (nothing is saved, no points, no attempt limit), so the scoreboard stays as it was. Turn it off to hide the solutions again. The setting is kept in the database, so it survives restarts.
 

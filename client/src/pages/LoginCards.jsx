@@ -108,8 +108,8 @@ export default function LoginCards() {
         </Stack>
         <Alert severity="info" variant="outlined" sx={{ mt: 2 }}>
           <Bi variant="body2"
-            bn="কার্ডে ল্যাবের সার্ভারের ঠিকানা লেখো (যেমন http://192.168.1.50), যাতে শিক্ষার্থীরা তাদের কম্পিউটার থেকে খুলতে পারে।"
-            en="Write the lab server's address on the cards (for example http://192.168.1.50), so students can open it from their PCs." />
+            bn="কার্ডে ল্যাবের সার্ভারের ঠিকানা লেখো (যেমন http://192.168.11.2), যাতে শিক্ষার্থীরা তাদের কম্পিউটার থেকে খুলতে পারে।"
+            en="Write the lab server's address on the cards (for example http://192.168.11.2), so students can open it from their PCs." />
         </Alert>
         <TextField label={bt("কার্ডে ওয়েবসাইটের ঠিকানা", "Website address on the cards")} value={url}
           onChange={(e) => setUrl(e.target.value)} fullWidth sx={{ mt: 2, maxWidth: 520 }} />

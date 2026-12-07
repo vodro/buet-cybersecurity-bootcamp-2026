@@ -36,7 +36,7 @@ async function isCorrect(challenge, answer) {
   }
 }
 
-// {{BASE_URL}} in a description becomes the server's address (PUBLIC_URL in .env), e.g. http://192.168.1.50
+// {{BASE_URL}} in a description becomes the server's address (PUBLIC_URL in .env), e.g. http://192.168.11.2
 const withBaseUrl = (text, req) => (text || "").replaceAll("{{BASE_URL}}", baseUrl(req));
 
 router.get("/", async (req, res, next) => {
