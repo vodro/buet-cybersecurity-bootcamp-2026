@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Alert, Box, Card, CircularProgress, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tooltip } from "@mui/material";
+import StarIcon from "@mui/icons-material/Star";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import GroupsIcon from "@mui/icons-material/Groups";
 import { api } from "../api";
@@ -25,10 +26,11 @@ function MembersTip({ group, members }) {
 
 export default function Scoreboard() {
   const [rows, setRows] = useState(null);
+  const [bonus, setBonus] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const load = () => api("/scoreboard").then((d) => setRows(d.scoreboard)).catch((err) => setError(err.bi));
+    const load = () => api("/scoreboard").then((d) => { setRows(d.scoreboard); setBonus(d.bonus || null); }).catch((err) => setError(err.bi));
     load();
     const t = setInterval(load, 15000); // refresh every 15 seconds
     return () => clearInterval(t);
@@ -78,6 +80,51 @@ export default function Scoreboard() {
           </Table>
         </TableContainer>
       </Card>
+
+      {bonus && bonus.total > 0 && (
+        <Stack spacing={1.5}>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <StarIcon sx={{ color: "#D4A017" }} />
+            <Bi variant="h5" bn="বোনাস স্কোরকার্ড" en="Bonus scorecard" />
+          </Stack>
+          <Bi variant="body2" color="text.secondary"
+            bn={`শুধু মজার জন্য: বোনাস চ্যালেঞ্জে (মোট ${bonus.total}টি) পয়েন্ট নেই, মূল ফলাফলে যোগ হয় না। সমান হলে যে আগে শেষ করেছে, সে ওপরে।`}
+            en={`Just for fun: the ${bonus.total} bonus challenges give no points and are not part of the main results. On a tie, whoever finished first is higher.`} />
+          <Card>
+            <TableContainer>
+              <Table size="small">
+                <TableHead sx={{ bgcolor: "#5D4037", "& th": { color: "white" } }}>
+                  <TableRow>
+                    <TableCell width={90}><Bi variant="body2" color="inherit" bn="অবস্থান" en="Rank" /></TableCell>
+                    <TableCell><Bi variant="body2" color="inherit" bn="গ্রুপ" en="Group" /></TableCell>
+                    <TableCell align="right"><Bi variant="body2" color="inherit" bn="বোনাস সমাধান" en="Bonus solved" /></TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {bonus.scoreboard.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={3}>
+                        <Bi variant="body2" align="center" bn="এখনো কেউ বোনাস চ্যালেঞ্জ সমাধান করেনি।" en="No group has solved a bonus challenge yet." />
+                      </TableCell>
+                    </TableRow>
+                  )}
+                  {bonus.scoreboard.map((r) => (
+                    <Tooltip key={r.rank} title={<MembersTip group={r.name} members={r.members} />} placement="bottom-start" arrow followCursor>
+                      <TableRow hover sx={{ cursor: "default", "&:nth-of-type(even)": { bgcolor: "#FBF7F2" } }}>
+                        <TableCell sx={{ fontWeight: 700 }}>
+                          {r.rank <= 3 ? <StarIcon sx={{ color: medal[r.rank - 1], verticalAlign: "middle" }} /> : r.rank}
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 600 }}>{r.name}</TableCell>
+                        <TableCell align="right" sx={{ fontWeight: 700 }}>{`${r.solved} / ${bonus.total}`}</TableCell>
+                      </TableRow>
+                    </Tooltip>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Card>
+        </Stack>
+      )}
     </Stack>
   );
 }
