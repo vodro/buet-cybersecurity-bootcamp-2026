@@ -221,6 +221,73 @@
         "bn": "ইংরেজিতে সবচেয়ে বেশি আসা তিন অক্ষরের শব্দ THE। তাই ধরে নাও `AOL` = THE। T থেকে সামনে গুনলে ৭ ঘর পরে A আসে, তাই শিফট ৭। সব অক্ষর ৭ ঘর পেছনে সরাও:\n`JOLJR AOL SPUR` → CHECK THE LINK\n(অথবা শিফট ১ থেকে ২৫ একে একে চেষ্টা করো। একে বলে brute force।)",
         "en": "The most common three-letter word in English is THE, so guess that `AOL` = THE. From T, counting forward 7 places gives A, so the shift is 7. Move every letter 7 places back:\n`JOLJR AOL SPUR` → CHECK THE LINK\n(Or try every shift from 1 to 25, one by one. That is called brute force.)"
       }
+    },
+    {
+      "slug": "year-key",
+      "order": 11,
+      "points": 0,
+      "title": {
+        "en": "Year Key",
+        "bn": "বছরের চাবি"
+      },
+      "description": {
+        "en": "This time every letter has its own shift! The secret key is this year: 2026.\nThe 1st letter moved 2 places forward, the 2nd moved 0, the 3rd moved 2, the 4th moved 6, then again 2, 0, 2, 6 and so on (spaces are not counted).\n`PEXKT RGAUE RGUSYUTDU`\nDecode the message. Join the words with _ (underscore).\nBonus challenge: no points, just for fun.",
+        "bn": "এবার প্রতিটি অক্ষরের শিফট আলাদা! গোপন চাবি হলো এই বছর: 2026।\nপ্রথম অক্ষর ২ ঘর সামনে সরেছে, দ্বিতীয়টি ০ ঘর, তৃতীয়টি ২ ঘর, চতুর্থটি ৬ ঘর, তারপর আবার ২, ০, ২, ৬, এভাবে চলছে (ফাঁকা জায়গা গোনা হয় না)।\n`PEXKT RGAUE RGUSYUTDU`\nবার্তাটি পড়ো। শব্দগুলো _ (আন্ডারস্কোর) দিয়ে জোড়া দাও।\nবোনাস চ্যালেঞ্জ: পয়েন্ট নেই, শুধু মজার জন্য।"
+      },
+      "hint": {
+        "en": "Write 2 0 2 6 2 0 2 6 … under the letters. Move each letter back by the number under it: P − 2 = N.",
+        "bn": "অক্ষরগুলোর নিচে ২ ০ ২ ৬ ২ ০ ২ ৬ … লেখো। প্রতিটি অক্ষরকে তার নিচের সংখ্যা অনুযায়ী পেছনে সরাও: P − ২ = N।"
+      },
+      "flag": "HEAT{NEVER_REUSE_PASSWORDS}",
+      "solution": {
+        "bn": "অক্ষরগুলোর নিচে চাবি ২ ০ ২ ৬ বারবার লেখো (ফাঁকা জায়গা বাদ দিয়ে), তারপর প্রতিটি অক্ষরকে সেই সংখ্যা পেছনে সরাও:\nP−2=N, E−0=E, X−2=V, K−6=E, T−2=R → NEVER\n`PEXKT RGAUE RGUSYUTDU` → NEVER REUSE PASSWORDS\nএকে বলে ভিজেনের (Vigenère) সাইফার। এখানে একই অক্ষর একেক জায়গায় একেক অক্ষর হয়ে যায় (দেখো, তিনটি E তিন রকম হয়েছে), তাই সিজার সাইফারের চেয়ে ভাঙা অনেক কঠিন।",
+        "en": "Write the key 2 0 2 6 again and again under the letters (skip the spaces), then move each letter back by its number:\nP−2=N, E−0=E, X−2=V, K−6=E, T−2=R → NEVER\n`PEXKT RGAUE RGUSYUTDU` → NEVER REUSE PASSWORDS\nThis is the Vigenère cipher. The same letter turns into different letters in different places (the three Es came out three different ways), so it is much harder to break than the Caesar cipher."
+      }
+    },
+    {
+      "slug": "secret-website",
+      "order": 12,
+      "points": 0,
+      "title": {
+        "en": "Secret Website",
+        "bn": "গোপন ওয়েবসাইট"
+      },
+      "description": {
+        "en": "A spy hid the name of a website. Every letter moved forward by the same secret number (the dots did not move):\n`hhh.mfpe.ln.mo`\nFind the website, then find its IP address in the DNS Phonebook: {{BASE_URL}}/dns\nThe flag is the IP address inside HEAT{ }, for example HEAT{1.2.3.4}.\nBonus challenge: no points, just for fun.",
+        "bn": "এক গুপ্তচর একটি ওয়েবসাইটের নাম লুকিয়েছে। প্রতিটি অক্ষর একই গোপন সংখ্যক ঘর সামনে সরেছে (ডটগুলো সরেনি):\n`hhh.mfpe.ln.mo`\nওয়েবসাইটটি খুঁজে বের করো, তারপর DNS ফোনবুকে তার IP ঠিকানা দেখো: {{BASE_URL}}/dns\nফ্ল্যাগ হলো IP ঠিকানাটি HEAT{ } এর ভেতরে, যেমন HEAT{1.2.3.4}।\nবোনাস চ্যালেঞ্জ: পয়েন্ট নেই, শুধু মজার জন্য।"
+      },
+      "hint": {
+        "en": "Most websites in Bangladesh end with .bd. So what does mo stand for?",
+        "bn": "বাংলাদেশের বেশির ভাগ ওয়েবসাইটের শেষে থাকে .bd। তাহলে mo মানে কী?"
+      },
+      "flag": "HEAT{103.94.135.200}",
+      "dns_flag": "www.buet.ac.bd",
+      "solution": {
+        "bn": "শেষের `mo` হলো বাংলাদেশের .bd। b থেকে ১১ ঘর সামনে গেলে m, তাই শিফট ১১। সব অক্ষর ১১ ঘর পেছনে সরাও:\n`hhh.mfpe.ln.mo` → www.buet.ac.bd\nএবার DNS ফোনবুকে ({{BASE_URL}}/dns) www.buet.ac.bd খোঁজো। যে IP আসে, সেটাই HEAT{ } এর ভেতরে লেখো।",
+        "en": "The last part `mo` must be Bangladesh's .bd. From b, 11 places forward is m, so the shift is 11. Move every letter 11 places back:\n`hhh.mfpe.ln.mo` → www.buet.ac.bd\nNow look up www.buet.ac.bd in the DNS Phonebook ({{BASE_URL}}/dns) and put the IP address it shows inside HEAT{ }."
+      }
+    },
+    {
+      "slug": "nusrats-password",
+      "order": 13,
+      "points": 0,
+      "title": {
+        "en": "Guess Nusrat's Password",
+        "bn": "নুসরাতের পাসওয়ার্ড অনুমান করো"
+      },
+      "description": {
+        "en": "Nusrat's public profile:\nName: Nusrat • Class 10 • Born: 2010 • Likes: cricket, the colour blue\nHer posts:\n• “My cousin's cat Mishu is sooo lazy 😹”\n• “Best birthday ever! On my 9th birthday Abbu brought home a parrot. I named him Tutul 🦜”\n• “Tutul said my name for the first time today!”\nThe password hint on her account says: “My pet's name written backwards, then the year I got my pet.”\nWhat is her password? Use small English letters and no spaces.\nBonus challenge: no points, just for fun.",
+        "bn": "নুসরাতের পাবলিক প্রোফাইল:\nনাম: নুসরাত • দশম শ্রেণি • জন্ম: ২০১০ • পছন্দ: ক্রিকেট, নীল রং\nতার পোস্টগুলো:\n• “আমার কাজিনের বিড়াল মিশু (Mishu) এত্ত অলস 😹”\n• “সেরা জন্মদিন! আমার ৯ম জন্মদিনে আব্বু একটা টিয়া পাখি এনেছিলেন। ওর নাম রেখেছি টুটুল (Tutul) 🦜”\n• “আজ টুটুল প্রথমবার আমার নাম ধরে ডাকল!”\nতার অ্যাকাউন্টের পাসওয়ার্ড হিন্টে লেখা: “আমার পোষা প্রাণীর নাম উল্টো করে লেখা, তারপর যে বছর পোষা প্রাণীটা পেয়েছি।”\nতার পাসওয়ার্ড কী? ইংরেজি ছোট হাতের অক্ষরে, কোনো ফাঁকা জায়গা ছাড়া লেখো।\nবোনাস চ্যালেঞ্জ: পয়েন্ট নেই, শুধু মজার জন্য।"
+      },
+      "hint": {
+        "en": "Mishu is not Nusrat's pet. And in which year was her 9th birthday?",
+        "bn": "মিশু নুসরাতের পোষা প্রাণী নয়। আর তার ৯ম জন্মদিন কোন বছরে ছিল?"
+      },
+      "flag": "HEAT{lutut2019}",
+      "solution": {
+        "bn": "নুসরাতের নিজের পোষা প্রাণী টিয়া পাখি Tutul (মিশু তো কাজিনের বিড়াল)। Tutul উল্টো করে লিখলে lutut।\nজন্ম ২০১০, তাই ৯ম জন্মদিন ২০১০ + ৯ = ২০১৯। পাখিটা সেদিনই এসেছে।\nপাসওয়ার্ড: lutut2019\nশিক্ষা: নাম উল্টো করে লেখা বা ঘুরিয়ে লেখা কোনো সুরক্ষা নয়। আর পাসওয়ার্ড হিন্টে এমন কিছু লিখবে না, যা তোমার পোস্ট পড়েই বের করা যায়।",
+        "en": "Nusrat's own pet is the parrot Tutul (Mishu is her cousin's cat). Tutul backwards is lutut.\nShe was born in 2010, so her 9th birthday was in 2010 + 9 = 2019, the day the parrot came home.\nPassword: lutut2019\nLesson: writing a name backwards does not protect it, and a password hint must never point to things anyone can find in your posts."
+      }
     }
   ],
   "pages": {

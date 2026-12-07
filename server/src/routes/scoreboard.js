@@ -12,8 +12,9 @@ async function scores() {
             COALESCE(SUM(c.points), 0)::int AS points,
             MAX(s.created_at) AS last_solve
        FROM users u
-       LEFT JOIN submissions s ON s.user_id = u.id AND s.correct
-       LEFT JOIN challenges c ON c.id = s.challenge_id
+       -- Bonus challenges (0 points) don't count: not in solved, points or the tie-break time.
+       LEFT JOIN (submissions s JOIN challenges c ON c.id = s.challenge_id AND c.points > 0)
+              ON s.user_id = u.id AND s.correct
       WHERE NOT u.is_admin
       GROUP BY u.id
       ORDER BY points DESC, last_solve ASC NULLS LAST, u.display_name`

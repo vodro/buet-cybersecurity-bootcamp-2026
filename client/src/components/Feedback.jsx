@@ -76,7 +76,7 @@ export function SuccessBurst({ points, fresh, practice = false }) {
           animation: anim(`${pop} 0.7s cubic-bezier(.2,.9,.3,1.2) both`) }}>
           <CheckRoundedIcon sx={{ fontSize: 60 }} />
         </Box>
-        {fresh && !practice && (
+        {fresh && !practice && points > 0 && (
           <Typography sx={{ position: "absolute", top: -6, right: -46, fontWeight: 800, color: "secondary.main", fontSize: 22,
             animation: anim(`${floatUp} 1.8s ease-out 0.3s both`) }}>
             +{points}
@@ -93,6 +93,8 @@ export function SuccessBurst({ points, fresh, practice = false }) {
         <Typography variant="body2" sx={{ mt: 1 }}>
           {practice
             ? "অনুশীলনে সঠিক উত্তর! কোনো নতুন পয়েন্ট নেই। / Correct in practice! No new points."
+            : points === 0
+            ? "বোনাস চ্যালেঞ্জ শেষ! এতে পয়েন্ট নেই, শুধু মজা। / Bonus challenge done! No points, just for fun."
             : `তোমাদের গ্রুপ ${points} পয়েন্ট পেয়েছে। / Your group earned ${points} points.`}
         </Typography>
       </Box>

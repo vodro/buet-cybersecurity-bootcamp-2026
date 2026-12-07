@@ -12,6 +12,9 @@ import { Bi, bt } from "../components/Bi";
 import RichText from "../components/RichText";
 import { FailBadge, SuccessBurst, fireConfetti, shakeSx } from "../components/Feedback";
 
+// Bonus challenges have 0 points: just for fun, not on the scoreboard.
+const pointsLabel = (c) => (c.points > 0 ? `${c.points} পয়েন্ট / points` : "বোনাস, পয়েন্ট নেই / Bonus, no points");
+
 function ChallengeCard({ c, onOpen }) {
   return (
     <Card sx={{ height: "100%", borderColor: c.solved ? "success.main" : undefined, bgcolor: c.solved ? "#EAF6EC" : "background.paper" }}>
@@ -22,7 +25,7 @@ function ChallengeCard({ c, onOpen }) {
               bgcolor: c.solved ? "success.main" : "primary.main", color: "white", fontWeight: 700 }}>
               {c.solved ? <CheckCircleIcon fontSize="small" /> : c.number}
             </Box>
-            <Chip size="small" color="secondary" label={`${c.points} পয়েন্ট / points`} />
+            <Chip size="small" color={c.points > 0 ? "secondary" : "default"} label={pointsLabel(c)} />
           </Stack>
           <Bi variant="h6" bn={c.title.bn} en={c.title.en} />
           <Box sx={{ flexGrow: 1 }} />
@@ -126,7 +129,7 @@ function ChallengeDialog({ c, onClose, onSolved, solutionsOpen }) {
       <DialogTitle sx={{ bgcolor: "primary.main", color: "white" }}>
         <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={2}>
           <Bi variant="h6" color="inherit" bn={`${c.number}. ${c.title.bn}`} en={c.title.en} />
-          <Chip color="secondary" label={`${c.points} পয়েন্ট / points`} />
+          <Chip color={c.points > 0 ? "secondary" : "default"} label={pointsLabel(c)} sx={{ bgcolor: c.points > 0 ? undefined : "white" }} />
         </Stack>
       </DialogTitle>
       <DialogContent sx={{ pt: "24px !important" }}>
@@ -227,7 +230,7 @@ export default function Challenges() {
   if (error) return <Alert severity="error"><Bi variant="body2" bn={error.bn} en={error.en} /></Alert>;
   if (!challenges) return <Box sx={{ display: "grid", placeItems: "center", py: 8 }}><CircularProgress /></Box>;
 
-  const solved = challenges.filter((c) => c.solved);
+  const solved = challenges.filter((c) => c.solved && c.points > 0);
   const points = solved.reduce((s, c) => s + c.points, 0);
 
   return (
@@ -235,7 +238,7 @@ export default function Challenges() {
       <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ sm: "flex-end" }} spacing={2}>
         <Bi variant="h4" bn="চ্যালেঞ্জসমূহ" en="Challenges" />
         <Stack direction="row" spacing={1}>
-          <Chip color="primary" label={`সমাধান / Solved: ${solved.length} / ${challenges.length}`} />
+          <Chip color="primary" label={`সমাধান / Solved: ${solved.length} / ${challenges.filter((c) => c.points > 0).length}`} />
           <Chip color="secondary" label={`পয়েন্ট / Points: ${points}`} />
         </Stack>
       </Stack>
