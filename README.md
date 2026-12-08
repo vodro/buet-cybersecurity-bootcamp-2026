@@ -6,7 +6,7 @@
 
 A one-day, hands-on cybersecurity bootcamp for underprivileged Class 9–10 students from local schools, organized by the Department of Computer Science and Engineering (CSE), Bangladesh University of Engineering and Technology (BUET). The students worked in teams, 50% of them were girls, and their schoolteachers took part with them.
 
-The bootcamp was part of CSE, BUET's sub-project *Transforming Campus Infrastructure for Future-Ready Teaching and Research in Computer Science*, which the department won under the HEAT (Higher Education Acceleration and Transformation) project of the University Grants Commission (UGC) of Bangladesh, funded by the Government of Bangladesh and the World Bank. Training for local schools, with a focus on girls and underrepresented groups, is one of the sub-project's aims.
+The bootcamp was part of CSE, BUET's sub-project *Transforming Campus Infrastructure for Future-Ready Teaching and Research in Computer Science*, which the department won under the HEAT (Higher Education Acceleration and Transformation) project of the University Grants Commission (UGC) of Bangladesh, funded by the Government of Bangladesh and the World Bank. The sub-project is led by Prof. Dr. Tanzima Hashem, Head of the Department of CSE, and training for local schools, with a focus on girls and underrepresented groups, is one of its aims.
 
 Everything was taught in Bangla, through activities rather than lectures, and the day ended with a team Capture the Flag (CTF) contest. This repository holds what ran the day: the bilingual (বাংলা / English) web platform for the activities and the contest, the challenges with their solutions, and the slides and handouts.
 
@@ -19,6 +19,15 @@ Everything was taught in Bangla, through activities rather than lectures, and th
 - created the CTF problems and the group challenges;
 - built this CTF website;
 - was the resource person and conducted every session, from morning to afternoon.
+
+Helping hands on the day, all from the Department of CSE, BUET, assisted with the arrangements (the sessions were conducted by Kowshic Roy):
+
+- Shattik Islam Rhythm, Lecturer
+- Nafis Tahmid, Lecturer
+- Swastika Pandit, Lecturer
+- Anup Halder Joy, Lecturer
+- Mohammad Sadat Hossain, Lecturer
+- Md. Nurul Muttakin, Assistant Professor
 
 ## At a glance
 
@@ -52,8 +61,8 @@ Everything was taught in Bangla, through activities rather than lectures, and th
 | --- | --- |
 | *Kowshic Roy conducting a session in the lab* | *Students in the lab with the platform open on their screens* |
 
-<p align="center"><img src="docs/certificate-from-the-head-of-cse.jpg" alt="The Head of the Department of CSE presenting a certificate to a student" width="75%"></p>
-<p align="center"><em>The Head of the Department of CSE presenting certificates and prizes at the closing</em></p>
+<p align="center"><img src="docs/certificate-from-the-head-of-cse.jpg" alt="Prof. Dr. Tanzima Hashem, Head of the Department of CSE, presenting a certificate to a student" width="75%"></p>
+<p align="center"><em>Prof. Dr. Tanzima Hashem, Head of the Department of CSE, presenting certificates and prizes at the closing</em></p>
 
 ## The CTF challenges
 
