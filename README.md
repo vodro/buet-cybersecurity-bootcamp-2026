@@ -1,11 +1,84 @@
-# HEAT Cybersecurity CTF
+# HEAT Cybersecurity Bootcamp at CSE, BUET
 
-A small, bilingual (বাংলা / English) Capture the Flag website for the HEAT Cybersecurity and Digital Wellbeing Bootcamp for Class 9–10 students, Department of CSE, BUET.
+![Students, teachers and organizers of the bootcamp at BUET, 7 December 2026](docs/bootcamp-group-photo.jpg)
 
-- **Frontend:** React + MUI (Material UI), Bangla font bundled (works without internet)
-- **Backend:** Node.js + Express
-- **Database:** PostgreSQL
-- Everything runs with **Docker Compose**.
+*Students, their teachers and the organizers on the last afternoon of the bootcamp, 7 December 2026.*
+
+A one-day, hands-on cybersecurity bootcamp for underprivileged Class 9–10 students from local schools, organized by the Department of Computer Science and Engineering (CSE), Bangladesh University of Engineering and Technology (BUET). The students worked in teams, 50% of them were girls, and their schoolteachers took part with them.
+
+The bootcamp was part of CSE, BUET's sub-project *Transforming Campus Infrastructure for Future-Ready Teaching and Research in Computer Science*, which the department won under the HEAT (Higher Education Acceleration and Transformation) project of the University Grants Commission (UGC) of Bangladesh, funded by the Government of Bangladesh and the World Bank. Training for local schools, with a focus on girls and underrepresented groups, is one of the sub-project's aims.
+
+Everything was taught in Bangla, through activities rather than lectures, and the day ended with a team Capture the Flag (CTF) contest. This repository holds what ran the day: the bilingual (বাংলা / English) web platform for the activities and the contest, the challenges with their solutions, and the slides and handouts.
+
+**Platform, CTF challenges and teaching materials by Kowshic Roy, Department of CSE, BUET.**
+
+## At a glance
+
+| | |
+| --- | --- |
+| **When** | 7 December 2026, 9:00 AM to 5:00 PM |
+| **Where** | Department of CSE, BUET, Dhaka |
+| **Organized by** | Department of CSE, BUET, under the UGC's HEAT project |
+| **Who** | About 30 underprivileged Class 9–10 students from local schools (50% girls) in teams, with their teachers |
+| **Language** | Bangla, with every screen in the platform also in English |
+| **Format** | 5 hands-on sessions, then a team CTF contest, results and certificates |
+| **Learning gain** | The same short quiz and confidence questions at the start and at the end of the day |
+
+## The day
+
+| Time | Session | What the students did |
+| --- | --- | --- |
+| 9:00 | Registration | Start-of-day quiz |
+| 9:30 | Welcome | Ethics pledge: use these skills only to protect |
+| 9:45 | **1. The secret journey of a web page** | Role-played a page request through the internet; looked up real websites' IP addresses in the DNS Phonebook |
+| 10:45 | **2. Crack the code!** | Strong passwords and passphrases, counting how many PINs a thief must try, Caesar cipher with a paper cipher wheel |
+| 11:45 | **3. Spot the scam** | Decided, in teams, which SMS messages and web links were real and which were scams |
+| 2:00 | **4. What is a CTF?** | How a Capture the Flag contest works and how to find and submit a flag |
+| 2:30 | **5. Team CTF contest** | 10 challenges on the platform with a live scoreboard, plus 3 harder bonus challenges just for fun |
+| 4:30 | Results, careers, closing | Winners, careers in computing and cybersecurity, end-of-day quiz, certificates |
+
+## The CTF challenges
+
+All challenges are in [`data/challenges.json`](data/challenges.json), in Bangla and English, each with a worked solution that the organizers reveal after the contest.
+
+| # | Challenge | Skill |
+| --- | --- | --- |
+| 1 | Warm Up | Writing a flag |
+| 2 | Free Flag | Copying a flag exactly |
+| 3 | DNS Phonebook | Finding a website's IP address (live DNS lookup) |
+| 4 | Shift 3 | Decoding a Caesar cipher with a known shift |
+| 5 | Count the Lock | Counting all possible PIN codes |
+| 6 | Strongest Password | Choosing the hardest password to guess (one try only) |
+| 7 | Guess Rahim's Password | Why passwords from public profile facts are weak |
+| 8 | Check Before You Click | Checking the address bar on a fake prize page |
+| 9 | Secret Shift | Caesar cipher with a given shift |
+| 10 | Totally Secret Shift | Breaking a Caesar cipher with no key (frequency guess or brute force) |
+| 11 | Year Key *(bonus)* | Vigenère cipher with the key 2026 |
+| 12 | Secret Website *(bonus)* | Decoding a website name, then looking up its IP address |
+| 13 | Guess Nusrat's Password *(bonus)* | Piecing a password together from several posts |
+
+## The platform
+
+One server on the lab network; students open it in a browser on the lab PCs, with no installation and no internet needed.
+
+- **Home page** with one card per activity, and a **Materials** page with the day's slides and handouts.
+- **CTF:** group logins (printable login cards), team member names, attempt limits where needed, a live scoreboard, a separate bonus scorecard, and an admin switch that opens every solution after the contest.
+- **DNS Phonebook:** a real DNS lookup shown like `nslookup` output, with a built-in backup list for a lab without internet.
+- **Spot the Scam:** rounds of real and fake SMS messages and links, with the reason shown after each answer.
+- **TakaPay fake prize page:** a safe imitation of a scam page (with a made-up brand) that teaches students to check the address bar. Nothing typed into it is sent or saved.
+- **Built with** React and Material UI (with a bundled Bangla font), Node.js and Express, PostgreSQL, and Docker Compose.
+
+## What is where
+
+| Folder | What it holds |
+| --- | --- |
+| [`client/`](client) | The website (React + MUI) |
+| [`server/`](server) | The API, DNS lookup and database setup (Node.js + Express) |
+| [`data/`](data) | The challenges, Spot the Scam rounds and DNS backup list |
+| [`materials/`](materials) | Session slides, handouts and facilitator kits (PDF, in Bangla) |
+| [`docs/`](docs) | Photos from the day |
+
+# Run it yourself
 
 ## Quick start
 
