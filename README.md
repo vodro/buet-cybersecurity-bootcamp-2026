@@ -46,6 +46,15 @@ Everything was taught in Bangla, through activities rather than lectures, and th
 | 2:30 | **5. Team CTF contest** | 10 challenges on the platform with a live scoreboard, plus 3 harder bonus challenges just for fun |
 | 4:30 | Results, careers, closing | Winners, careers in computing and cybersecurity, end-of-day quiz, certificates |
 
+## Photos from the day
+
+| ![Kowshic Roy conducting a session in the computer lab](docs/teaching-a-session.jpg) | ![Students in the lab with the platform open on their screens](docs/students-on-the-platform.jpg) |
+| --- | --- |
+| *Kowshic Roy conducting a session in the lab* | *Students in the lab with the platform open on their screens* |
+
+<p align="center"><img src="docs/certificate-from-the-head-of-cse.jpg" alt="The Head of the Department of CSE presenting a certificate to a student" width="75%"></p>
+<p align="center"><em>The Head of the Department of CSE presenting certificates and prizes at the closing</em></p>
+
 ## The CTF challenges
 
 All challenges are in [`data/challenges.json`](data/challenges.json), in Bangla and English, each with a worked solution that the organizers reveal after the contest.
