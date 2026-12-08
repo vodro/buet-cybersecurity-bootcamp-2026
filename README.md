@@ -10,7 +10,15 @@ The bootcamp was part of CSE, BUET's sub-project *Transforming Campus Infrastruc
 
 Everything was taught in Bangla, through activities rather than lectures, and the day ended with a team Capture the Flag (CTF) contest. This repository holds what ran the day: the bilingual (বাংলা / English) web platform for the activities and the contest, the challenges with their solutions, and the slides and handouts.
 
-**Platform, CTF challenges and teaching materials by Kowshic Roy, Department of CSE, BUET.**
+## Planned and conducted by
+
+**Kowshic Roy**, Department of CSE, BUET, planned and ran the bootcamp single-handedly:
+
+- planned all the sessions and the day's schedule;
+- prepared the session materials: the Bangla slides, handouts and facilitator kits;
+- created the CTF problems and the group challenges;
+- built this CTF website;
+- was the resource person and conducted every session, from morning to afternoon.
 
 ## At a glance
 
@@ -19,6 +27,7 @@ Everything was taught in Bangla, through activities rather than lectures, and th
 | **When** | 7 December 2026, 9:00 AM to 5:00 PM |
 | **Where** | Department of CSE, BUET, Dhaka |
 | **Organized by** | Department of CSE, BUET, under the UGC's HEAT project |
+| **Resource person** | Kowshic Roy, Department of CSE, BUET |
 | **Who** | About 30 underprivileged Class 9–10 students from local schools (50% girls) in teams, with their teachers |
 | **Language** | Bangla, with every screen in the platform also in English |
 | **Format** | 5 hands-on sessions, then a team CTF contest, results and certificates |
